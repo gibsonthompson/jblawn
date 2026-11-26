@@ -3,21 +3,34 @@
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 
-const ADMIN_PIN = '0331' // Last 4 of phone number
-
 export default function AdminLogin() {
   const router = useRouter()
   const [pin, setPin] = useState('')
-  const [error, setError] = useState(false)
+  const [error, setError] = useState('')
+  const [submitting, setSubmitting] = useState(false)
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (pin === ADMIN_PIN) {
-      sessionStorage.setItem('jb_admin', 'true')
-      router.push('/admin')
-    } else {
-      setError(true)
+    if (!pin || submitting) return
+    setSubmitting(true)
+    try {
+      const res = await fetch('/api/admin/auth', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ pin }),
+      })
+      if (res.ok) {
+        router.push('/admin')
+        router.refresh()
+        return
+      }
+      const d = await res.json().catch(() => ({}))
+      setError(d.error === 'Incorrect PIN' || !d.error ? 'Wrong PIN. Try again.' : d.error)
       setPin('')
+    } catch {
+      setError('Could not reach the server. Try again.')
+    } finally {
+      setSubmitting(false)
     }
   }
 
@@ -45,16 +58,16 @@ export default function AdminLogin() {
               background: '#FEF2F2', border: '1px solid #FECACA', color: '#DC2626',
               padding: '10px 14px', borderRadius: 8, fontSize: 13, fontWeight: 600, marginBottom: 20,
             }}>
-              Wrong PIN. Try again.
+              {error}
             </div>
           )}
 
           <input
             type="password"
             inputMode="numeric"
-            maxLength={6}
+            maxLength={10}
             value={pin}
-            onChange={(e) => { setPin(e.target.value.replace(/\D/g, '')); setError(false) }}
+            onChange={(e) => { setPin(e.target.value.replace(/\D/g, '')); setError('') }}
             placeholder="• • • •"
             autoFocus
             style={{
@@ -69,8 +82,9 @@ export default function AdminLogin() {
             width: '100%', padding: '12px 20px', background: '#6BBF1A', color: '#fff',
             border: 'none', borderRadius: 8, fontSize: 14, fontWeight: 700,
             cursor: 'pointer', fontFamily: 'inherit',
-          }}>
-            Enter
+            opacity: submitting ? 0.7 : 1,
+          }} disabled={submitting}>
+            {submitting ? 'Checking...' : 'Enter'}
           </button>
         </form>
 
