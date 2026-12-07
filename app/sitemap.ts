@@ -1,9 +1,9 @@
 import { MetadataRoute } from 'next'
 import { AREA_SLUGS } from '../lib/areas-data'
 import { SERVICE_SLUGS } from '../lib/services-data'
-import { getPostSlugs } from '../lib/blog'
+import { getAllPosts } from '../lib/blog'
 
-const BASE_URL = 'https://jblawncareandhualing.com'
+const BASE_URL = 'https://www.jblawncareandhauling.com'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date()
@@ -35,10 +35,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Blog posts (dynamic, falls back to seed posts if blog farm is offline)
   let blogRoutes: MetadataRoute.Sitemap = []
   try {
-    const slugs = await getPostSlugs()
-    blogRoutes = slugs.map((slug) => ({
-      url: `${BASE_URL}/blog/${slug}`,
-      lastModified: now,
+    const posts = await getAllPosts()
+    blogRoutes = posts.map((p) => ({
+      url: `${BASE_URL}/blog/${p.slug}`,
+      lastModified: new Date(p.updated_at || p.published_at),
       changeFrequency: 'monthly',
       priority: 0.6,
     }))

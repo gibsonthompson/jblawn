@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation'
 import { AREAS_DATA, AREA_SLUGS } from '../../../../lib/areas-data'
 import AreaPageClient from './AreaPageClient'
 
-const BASE_URL = 'https://jblawncareandhualing.com'
+const BASE_URL = 'https://www.jblawncareandhauling.com'
 
 export function generateStaticParams() {
   return AREA_SLUGS.map((city) => ({ city }))
