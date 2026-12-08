@@ -38,8 +38,11 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
   const post = await getPostBySlug(params.slug)
   if (!post) {
     // A post merged into another forwards to it permanently.
+    // A to_slug starting with "/" is a full site path (e.g. /areas/oakland).
     const to = await getRedirect(params.slug)
-    if (to && to !== params.slug) permanentRedirect(`/blog/${to}`)
+    if (to && to !== params.slug) {
+      permanentRedirect(to.startsWith('/') ? to : `/blog/${to}`)
+    }
     notFound()
   }
 
