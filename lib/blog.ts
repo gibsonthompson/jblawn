@@ -46,6 +46,12 @@ export const CATEGORY_LABELS: Record<string, string> = {
   'general': 'General',
 }
 
+// First <img> src in a post body, used when no featured photo was picked
+export function firstImage(html: string | null | undefined): string | null {
+  const m = (html || '').match(/<img[^>]*\ssrc="([^"]+)"/i)
+  return m ? m[1] : null
+}
+
 // ── Supabase queries ──
 
 async function getBusinessId(): Promise<string | null> {
@@ -73,7 +79,7 @@ async function getGeneratedPosts(): Promise<BlogPost[]> {
 
     const { data, error } = await client
       .from('blog_generated_posts')
-      .select('slug, title, meta_description, excerpt, html_content, category, primary_keyword, word_count, publish_date, updated_at')
+      .select('slug, title, meta_description, excerpt, html_content, category, primary_keyword, word_count, publish_date, updated_at, featured_image')
       .eq('business_id', bizId)
       .eq('status', 'published')
       .order('publish_date', { ascending: false })
@@ -90,7 +96,8 @@ async function getGeneratedPosts(): Promise<BlogPost[]> {
       author: 'Jose Bejines',
       published_at: post.publish_date ? `${post.publish_date}T12:00:00Z` : new Date().toISOString(),
       updated_at: post.updated_at || (post.publish_date ? `${post.publish_date}T12:00:00Z` : new Date().toISOString()),
-      featured_image: null,
+      // Card and social photo: the one picked for the post, else its first in-body photo
+      featured_image: post.featured_image || firstImage(post.html_content),
       word_count: post.word_count,
       keyword_target: post.primary_keyword,
     }))
@@ -111,7 +118,7 @@ const SEED_POSTS: BlogPost[] = [
     author: 'JB Lawn Care',
     published_at: '2026-04-17T12:00:00Z',
     updated_at: '2026-04-17T12:00:00Z',
-    featured_image: null,
+    featured_image: '/images/gallery/yard-cleanup-after.jpg',
     word_count: 850,
     keyword_target: 'how often mow lawn Bay Area',
     content: `<h2>The Bay Area Is Different</h2>
@@ -147,7 +154,7 @@ const SEED_POSTS: BlogPost[] = [
     author: 'JB Lawn Care',
     published_at: '2026-04-19T12:00:00Z',
     updated_at: '2026-04-19T12:00:00Z',
-    featured_image: null,
+    featured_image: '/images/gallery/dump-trailer.jpg',
     word_count: 780,
     keyword_target: 'junk removal vs dumpster rental cost',
     content: `<h2>The Real Cost of Renting a Dumpster</h2>
@@ -193,7 +200,7 @@ const SEED_POSTS: BlogPost[] = [
     author: 'JB Lawn Care',
     published_at: '2026-04-21T12:00:00Z',
     updated_at: '2026-04-21T12:00:00Z',
-    featured_image: null,
+    featured_image: '/images/blog/spring-cleanup.jpg',
     word_count: 720,
     keyword_target: 'spring yard cleanup checklist Bay Area',
     content: `<h2>Why Spring Cleanup Matters in the Bay Area</h2>

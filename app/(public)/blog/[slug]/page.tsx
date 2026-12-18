@@ -16,6 +16,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   const post = await getPostBySlug(params.slug)
   if (!post) return {}
   const url = `${BASE_URL}/blog/${post.slug}`
+  const image = post.featured_image ? `${BASE_URL}${post.featured_image}` : undefined
   return {
     // Short suffix so the post's own title is what shows in Google.
     title: `${post.title} | JB Lawn Care & Hauling`,
@@ -30,7 +31,9 @@ export async function generateMetadata({ params }: { params: { slug: string } })
       publishedTime: post.published_at,
       modifiedTime: post.updated_at,
       authors: [post.author],
+      ...(image ? { images: [{ url: image, alt: post.title }] } : {}),
     },
+    twitter: { card: image ? 'summary_large_image' : 'summary', title: post.title, description: post.meta_description, ...(image ? { images: [image] } : {}) },
   }
 }
 
@@ -59,6 +62,7 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
         datePublished: post.published_at,
         dateModified: post.updated_at,
         wordCount: post.word_count || undefined,
+        image: post.featured_image ? `${BASE_URL}${post.featured_image}` : undefined,
         url,
         mainEntityOfPage: url,
         author: isPerson

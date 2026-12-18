@@ -55,12 +55,16 @@ export default function BlogListClient({ posts }: { posts: BlogPost[] }) {
           <div className="blog-grid">
             {filtered.map((post) => (
               <Link key={post.slug} href={`/blog/${post.slug}`} className="blog-card">
-                <div className="blog-thumb" style={{
-                  backgroundImage: post.featured_image ? `url(${post.featured_image})` : undefined,
-                  backgroundSize: 'cover',
-                  backgroundPosition: 'center',
-                }}>
-                  {!post.featured_image && (
+                <div className="blog-thumb" style={{ position: 'relative', overflow: 'hidden' }}>
+                  {post.featured_image ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={post.featured_image}
+                      alt={post.title}
+                      loading="lazy"
+                      style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
+                    />
+                  ) : (
                     <span style={{ color: 'var(--gray-mid)' }}>
                       {CATEGORY_LABELS[post.category] || post.category}
                     </span>
