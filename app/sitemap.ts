@@ -5,6 +5,9 @@ import { getAllPosts } from '../lib/blog'
 
 const BASE_URL = 'https://www.jblawncareandhauling.com'
 
+// Rebuild hourly so new posts appear and retired (redirected) posts drop out
+export const revalidate = 3600
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date()
 
