@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect } from 'react'
+import { PROFILE, THUMBTACK_URL } from '../../../lib/reviews'
 import Link from 'next/link'
 import { useBooking } from '../../../components/BookingContext'
 
@@ -24,7 +25,7 @@ export default function AboutClient() {
           <div className="service-hero-inner fade-in">
             <div className="section-label">About Us</div>
             <h1 className="service-hero-h1">Built on Hard Work,<br />Not Shortcuts</h1>
-            <p className="service-hero-sub">JB Lawn Care &amp; Hauling is a locally owned and operated company serving the Bay Area with honest, reliable property services.</p>
+            <p className="service-hero-sub">JB Lawn Care &amp; Hauling is a locally owned and operated company serving the East Bay with honest, reliable property services.</p>
           </div>
         </div>
       </section>
@@ -35,7 +36,7 @@ export default function AboutClient() {
           <div className="fade-in" style={{ maxWidth: 760, margin: '0 auto' }}>
             <h2 className="section-title" style={{ marginBottom: 20 }}>Who We Are</h2>
             <p className="service-intro-text">
-              JB Lawn Care &amp; Hauling started the way most good service businesses do, one truck, a strong work ethic, and a commitment to doing the job right. What began as lawn mowing for a handful of neighbors grew into a full-service property maintenance and hauling operation serving homeowners, landlords, and property managers across the entire Bay Area.
+              JB Lawn Care &amp; Hauling started the way most good service businesses do, one truck, a strong work ethic, and a commitment to doing the job right. What began as lawn mowing for a handful of neighbors grew into a full-service property maintenance and hauling operation serving homeowners, landlords, and property managers across the East Bay. Owner Jose Bejines runs the business out of Alameda with a three-person crew, and it&apos;s been going for six years.
             </p>
             <p className="service-intro-text" style={{ marginTop: 16 }}>
               We&apos;re not a franchise. We&apos;re not backed by investors. We&apos;re a small, local crew that shows up on time, does quality work, communicates clearly, and charges fair prices. That&apos;s the whole business model, and it&apos;s why our customers keep coming back and referring their friends.
@@ -77,7 +78,7 @@ export default function AboutClient() {
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 24, textAlign: 'center' }}>
               {[
                 { value: '5.0', star: true, label: 'Google Rating' },
-                { value: '500+', star: false, label: 'Properties Serviced' },
+                { value: String(PROFILE.yearsInBusiness), star: false, label: 'Years In Business' },
                 { value: '100%', star: false, label: 'Fully Insured' },
               ].map((s) => (
                 <div key={s.label} style={{ padding: 24, background: 'var(--off-white)', borderRadius: 'var(--radius-lg)' }}>
@@ -88,8 +89,7 @@ export default function AboutClient() {
             </div>
             <div style={{ display: 'flex', justifyContent: 'center', gap: 24, marginTop: 32, alignItems: 'center' }}>
               <img src="/images/google-logo.png" alt="Google" style={{ height: 32 }} />
-              <img src="/images/yelp-logo.png" alt="Yelp" style={{ height: 32 }} />
-              <img src="/images/thumbtack-logo.png" alt="Thumbtack" style={{ height: 32 }} />
+              <a href={THUMBTACK_URL} target="_blank" rel="noopener noreferrer" aria-label="JB Lawn Care & Hauling on Thumbtack"><img src="/images/thumbtack-logo.png" alt="Thumbtack" style={{ height: 32 }} /></a>
             </div>
           </div>
         </div>
@@ -100,10 +100,10 @@ export default function AboutClient() {
         <div className="container">
           <div className="section-header center fade-in">
             <h2 className="section-title">Where We Work</h2>
-            <p className="section-subtitle">We serve Oakland, Berkeley, Hayward, Fremont, San Francisco, and the entire East Bay. If you&apos;re in the Bay Area, we can probably help.</p>
+            <p className="section-subtitle">We&apos;re based in Alameda and serve Oakland, Berkeley, Hayward, Fremont, San Francisco, and the entire East Bay. If you&apos;re in the Bay Area, we can probably help.</p>
           </div>
           <div className="fade-in" style={{ display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap', maxWidth: 800, margin: '0 auto' }}>
-            {['Oakland','San Francisco','Berkeley','Richmond','Hayward','Fremont','San Leandro','Concord','Walnut Creek','Pleasanton','Dublin','Daly City'].map((c) => (
+            {['Alameda','Oakland','San Francisco','Berkeley','Richmond','Hayward','Fremont','San Leandro','Concord','Walnut Creek','Pleasanton','Dublin'].map((c) => (
               <Link key={c} href={`/areas/${c.toLowerCase().replace(/\s+/g, '-')}`} className="area-tag" style={{ padding: '10px 18px' }}>{c}</Link>
             ))}
           </div>

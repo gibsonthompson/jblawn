@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { REVIEWS, PROFILE, THUMBTACK_URL } from '../../lib/reviews'
 import Link from 'next/link'
 import { useBooking } from '../../components/BookingContext'
 import { db } from '../../lib/admin-db'
@@ -24,7 +25,7 @@ const SERVICES = [
   {
     title: 'Landscaping & Sod Installation',
     href: '/services/landscaping',
-    description: 'Complete landscape transformations — sod installation, flower beds, hardscaping, and drainage grading. We take Bay Area yards from neglected to neighborhood standout.',
+    description: 'Complete landscape transformations — sod installation, flower beds, hardscaping, and drainage grading. We take East Bay yards from neglected to neighborhood standout.',
     icon: <svg width="28" height="28" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round"><path d="M15 3l6 6"/><path d="M18 6l-7 7"/><path d="M11 13l-2 2 1 1 2-2"/><path d="M6 21c0-3 1.5-5 4-5"/><path d="M6 21c0-2-1-3.5-3-4"/><path d="M6 21v-3"/></svg>,
   },
   {
@@ -73,47 +74,9 @@ const SERVICES = [
 
 const SERVICE_AREAS = [
   'Oakland', 'San Francisco', 'Berkeley', 'Richmond', 'Hayward', 'Fremont',
-  'San Leandro', 'Concord', 'Walnut Creek', 'Pleasanton', 'Dublin', 'Daly City',
+  'San Leandro', 'Concord', 'Walnut Creek', 'Pleasanton', 'Dublin', 'Alameda',
 ]
 
-const TESTIMONIALS = [
-  {
-    text: "Our backyard needed serious work, and with a newborn at home we were completely overwhelmed. From the start JB was professional, kind, and responsive. His team communicated with us the entire time and pulled through even during multiple days of extreme weather, taking great care to be quiet and avoid any disruption for the baby. 10/10 service. I highly recommend them and will definitely hire again.",
-    name: 'Shreya B.',
-    location: 'Oakland, CA',
-    initials: 'SB',
-  },
-  {
-    text: "These guys are the real deal. I needed my yard cleaned up after years of garbage piling up and the grass, bushes, and weeds getting overgrown. They came out, gave me a fair price, and got to work. It was really hot but they got the job done. Definitely recommend!",
-    name: 'Franklin M.',
-    location: 'Hayward, CA',
-    initials: 'FM',
-  },
-  {
-    text: "I hired Jose to clean my front and back yard, which needed a lot of heavy lifting. Him and his employee did a fantastic job throughout all my yards and I'm very satisfied with his services. Thanks Jose and team!",
-    name: 'Christopher R.',
-    location: 'San Leandro, CA',
-    initials: 'CR',
-  },
-  {
-    text: "I hired JB to help clean up my grandma's back yard. It was a total jungle, but he did amazing, and we're now able to enjoy the backyard again. We even hired him to maintain it monthly. His prices are very reasonable. Thank you JB!",
-    name: 'Marianna P.',
-    location: 'Fremont, CA',
-    initials: 'MP',
-  },
-  {
-    text: "I had an entire garage worth of junk that needed to go before I could sell my house. JB's team cleared it out in one afternoon. Saved me a weekend of trips to the dump. Highly recommend.",
-    name: 'David L.',
-    location: 'San Francisco, CA',
-    initials: 'DL',
-  },
-  {
-    text: "We've been using JB for weekly mowing for about six months now. They're always on time, the lawn looks perfect every single week, and I don't have to worry about a thing. Best decision I made.",
-    name: 'Tanya N.',
-    location: 'Berkeley, CA',
-    initials: 'TN',
-  },
-]
 
 // Newest blog posts, passed in from the server page so the homepage always shows the latest
 export type HomeBlogPost = {
@@ -188,13 +151,13 @@ export default function HomeClient({ blogPosts }: { blogPosts: HomeBlogPost[] })
           "@context": "https://schema.org",
           "@type": "FAQPage",
           "mainEntity": [
-            { "@type": "Question", "name": "How much does junk removal cost in the Bay Area?", "acceptedAnswer": { "@type": "Answer", "text": "Most junk removal jobs in Oakland, Hayward, and the East Bay range from $150 to $500 depending on volume. JB Lawn Care & Hauling provides free, no-obligation estimates before any work begins." }},
-            { "@type": "Question", "name": "Do you offer same-day junk removal?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. JB Lawn Care & Hauling offers same-day junk hauling and removal for most Bay Area locations when scheduled before noon. Call 341-260-0331 or book online." }},
-            { "@type": "Question", "name": "How often should I have my lawn mowed in the Bay Area?", "acceptedAnswer": { "@type": "Answer", "text": "In the Bay Area's mild climate, most lawns need weekly mowing from March through October and bi-weekly service during the cooler months." }},
-            { "@type": "Question", "name": "What areas does JB Lawn Care serve?", "acceptedAnswer": { "@type": "Answer", "text": "JB Lawn Care & Hauling serves Oakland, Berkeley, Richmond, Hayward, Fremont, San Leandro, Concord, Walnut Creek, Pleasanton, Dublin, and the greater Bay Area." }},
+            { "@type": "Question", "name": "How much does junk removal cost in the East Bay?", "acceptedAnswer": { "@type": "Answer", "text": "Most junk removal jobs in Oakland, Hayward, and the East Bay range from $150 to $500 depending on volume. JB Lawn Care & Hauling provides free, no-obligation estimates before any work begins." }},
+            { "@type": "Question", "name": "Do you offer same-day junk removal?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. JB Lawn Care & Hauling offers same-day junk hauling and removal for most East Bay locations when scheduled before noon. Call 341-260-0331 or book online." }},
+            { "@type": "Question", "name": "How often should I have my lawn mowed in the East Bay?", "acceptedAnswer": { "@type": "Answer", "text": "In the East Bay's mild climate, most lawns need weekly mowing from March through October and bi-weekly service during the cooler months." }},
+            { "@type": "Question", "name": "What areas does JB Lawn Care serve?", "acceptedAnswer": { "@type": "Answer", "text": "JB Lawn Care & Hauling is based in Alameda and serves Oakland, Berkeley, Richmond, Hayward, Fremont, San Leandro, Concord, Walnut Creek, Pleasanton, Dublin, and the rest of the East Bay." }},
             { "@type": "Question", "name": "Is it cheaper to hire a junk removal company or rent a dumpster?", "acceptedAnswer": { "@type": "Answer", "text": "In most cases, hiring a junk removal crew is cheaper when you factor in dumpster rental fees, permits, disposal costs, and labor." }},
-            { "@type": "Question", "name": "Can I rent a dump trailer in the Bay Area?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. JB Lawn Care rents a 10-yard dump trailer for a flat $550, including drop-off, pickup, up to 7 days, and 1 ton of disposal. Available from Hayward to Vallejo." }},
-            { "@type": "Question", "name": "Do you do power washing in the Bay Area?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. JB Lawn Care offers power washing and soft washing for driveways, sidewalks, patios, decks, siding, fences, and roofs, for both homes and businesses across Oakland, Hayward, Fremont, and the East Bay." }},
+            { "@type": "Question", "name": "Can I rent a dump trailer in the East Bay?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. JB Lawn Care rents a 10-yard dump trailer for a flat $550, including drop-off, pickup, up to 7 days, and 1 ton of disposal. Available from Hayward to Vallejo." }},
+            { "@type": "Question", "name": "Do you do power washing in the East Bay?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. JB Lawn Care offers power washing and soft washing for driveways, sidewalks, patios, decks, siding, fences, and roofs, for both homes and businesses across Oakland, Hayward, Fremont, and the East Bay." }},
             { "@type": "Question", "name": "Do you offer gutter cleaning?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. JB Lawn Care cleans gutters for homes across Oakland, Hayward, Fremont, Berkeley, and the East Bay. We clear the gutters by hand, check that the downspouts drain, and haul all the debris away. Free quotes." }},
           ]
         })}}
@@ -204,8 +167,8 @@ export default function HomeClient({ blogPosts }: { blogPosts: HomeBlogPost[] })
         <div className="hero-pattern" />
         <div className="hero-inner" style={{ gridTemplateColumns: '1fr', textAlign: 'center', maxWidth: 800 }}>
           <div className="hero-content" style={{ maxWidth: '100%' }}>
-            <h1>Bay Area Lawn Care,<br />Junk Removal &amp;<br /><span className="highlight">Hauling Done Right.</span></h1>
-            <p style={{ maxWidth: 600, margin: '0 auto 36px' }}>Tired of looking at that overgrown yard or garage full of junk? JB Lawn Care &amp; Hauling provides fast, affordable lawn mowing, junk hauling, yard cleanups, and landscaping services across Oakland, Hayward, Fremont, and the entire East Bay. Same-day estimates — just call or book online.</p>
+            <h1>East Bay Lawn Care,<br />Junk Removal &amp;<br /><span className="highlight">Hauling Done Right.</span></h1>
+            <p style={{ maxWidth: 600, margin: '0 auto 36px' }}>Tired of looking at that overgrown yard or garage full of junk? JB Lawn Care &amp; Hauling provides fast, affordable lawn mowing, junk hauling, yard cleanups, and landscaping services across the East Bay, from its home base in Alameda to Oakland, Hayward, and Fremont. Same-day estimates — just call or book online.</p>
             <div className="hero-actions" style={{ justifyContent: 'center' }}>
               <a href="#" className="btn-primary" onClick={(e) => { e.preventDefault(); openBooking() }}>
                 <svg width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
@@ -218,8 +181,8 @@ export default function HomeClient({ blogPosts }: { blogPosts: HomeBlogPost[] })
             </div>
             <div className="hero-stats" style={{ justifyContent: 'center' }}>
               <div>
-                <div className="hero-stat-value">500+</div>
-                <div className="hero-stat-label">Properties Serviced</div>
+                <div className="hero-stat-value">{PROFILE.yearsInBusiness} Years</div>
+                <div className="hero-stat-label">In Business</div>
               </div>
               <div>
                 <div className="hero-stat-value" style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>5.0 <svg width="24" height="24" viewBox="0 0 24 24" fill="var(--yellow)" stroke="var(--yellow)" strokeWidth="1" style={{ verticalAlign: '-4px' }}><path d="M12 3l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L12 17.8 6.4 20l1.4-6.2L3 9.5l6.4-.6z"/></svg></div>
@@ -257,7 +220,6 @@ export default function HomeClient({ blogPosts }: { blogPosts: HomeBlogPost[] })
           </div>
           <div className="trust-item" style={{ gap: 16 }}>
             <img src="/images/google-logo.png" alt="Google" style={{ height: 28 }} />
-            <img src="/images/yelp-logo.png" alt="Yelp" style={{ height: 28 }} />
             <img src="/images/thumbtack-logo.png" alt="Thumbtack" style={{ height: 28 }} />
           </div>
         </div>
@@ -274,13 +236,13 @@ export default function HomeClient({ blogPosts }: { blogPosts: HomeBlogPost[] })
             </div>
             <div className="fade-in">
               <div className="section-label">Why Choose JB</div>
-              <h2 className="section-title">The Bay Area&apos;s Most Reliable<br />Lawn &amp; Hauling Crew</h2>
+              <h2 className="section-title">The East Bay&apos;s Most Reliable<br />Lawn &amp; Hauling Crew</h2>
               <p className="section-subtitle" style={{ marginBottom: 36 }}>Most lawn care companies and junk haulers in Oakland and the East Bay are unreliable. We built our reputation by doing the opposite — showing up, communicating, and doing the job right the first time.</p>
               <div className="why-points">
                 {[
                   { title: 'We Show Up When We Say We Will', desc: "No guessing games. You'll get a confirmed time window and a heads-up when we're on the way. If something changes, we communicate — always.", icon: <svg width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/><path d="M9 15l2 2 4-4"/></svg> },
                   { title: 'Transparent, Honest Pricing', desc: 'No hidden fees, no surprise charges. We quote it, you approve it, and that\'s what you pay. Every single time.', icon: <svg width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round"><path d="M20 12l-8 8-8-8V4h8z"/><circle cx="9" cy="9" r="1.3"/></svg> },
-                  { title: 'Fully Licensed & Insured', desc: "You're protected. Our team is covered so you never have to worry about liability on your property.", icon: <svg width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 9-4-1-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg> },
+                  { title: 'Fully Insured, 5.0 On Google', desc: `You're protected while we work on your property. We're rated 5.0 on Google and ${PROFILE.rating} from ${PROFILE.reviewCount} reviews on Thumbtack, with ${PROFILE.yearsInBusiness} years in business.`, icon: <svg width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 9-4-1-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg> },
                   { title: 'We Actually Care About the Result', desc: "This isn't a side hustle — it's our livelihood. If you're not happy with the work, we come back and make it right. Period.", icon: <svg width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="9" r="6"/><path d="M9 9l2 2 4-4"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg> },
                 ].map((p) => (
                   <div key={p.title} className="why-point">
@@ -303,7 +265,7 @@ export default function HomeClient({ blogPosts }: { blogPosts: HomeBlogPost[] })
           <div className="section-header center fade-in">
             <div className="section-label">Our Work</div>
             <h2 className="section-title">See the Difference for Yourself</h2>
-            <p className="section-subtitle">Before and after transformations from real jobs across the Bay Area. Every project, big or small, gets the same level of attention.</p>
+            <p className="section-subtitle">Before and after transformations from real jobs across the East Bay. Every project, big or small, gets the same level of attention.</p>
           </div>
 
           <div className="gallery-grid">
@@ -338,7 +300,7 @@ export default function HomeClient({ blogPosts }: { blogPosts: HomeBlogPost[] })
           <div className="section-header center fade-in">
             <div className="section-label">Our Services</div>
             <h2 className="section-title">Lawn Mowing, Junk Removal &amp;<br />Full Property Cleanups</h2>
-            <p className="section-subtitle">From weekly lawn maintenance to same-day junk hauling, we handle every outdoor job Bay Area homeowners and property managers need done. No subcontractors — our crew does it all.</p>
+            <p className="section-subtitle">From weekly lawn maintenance to same-day junk hauling, we handle every outdoor job East Bay homeowners and property managers need done. No subcontractors — our crew does it all.</p>
           </div>
           <div className="services-grid">
             {SERVICES.map((s) => (
@@ -388,10 +350,10 @@ export default function HomeClient({ blogPosts }: { blogPosts: HomeBlogPost[] })
           <div className="section-header center fade-in">
             <div className="section-label">Testimonials</div>
             <h2 className="section-title" style={{ color: 'var(--white)' }}>What Our Customers Are Saying</h2>
-            <p className="section-subtitle">Don&apos;t just take our word for it — hear from homeowners and property managers across the Bay Area.</p>
+            <p className="section-subtitle">Real reviews from customers who hired JB on Thumbtack, where JB is rated {PROFILE.rating} from {PROFILE.reviewCount} reviews.</p>
           </div>
           <div className="testimonials-grid fade-in">
-            {(reviews.length > 0 ? reviews : TESTIMONIALS.map(t => ({ reviewer_name: t.name, reviewer_location: t.location, rating: 5, review_text: t.text }))).map((t, i) => {
+            {(reviews.length > 0 ? reviews : REVIEWS.slice(0, 6).map(r => ({ reviewer_name: r.name, reviewer_location: `Hired on Thumbtack · ${r.service}`, rating: 5, review_text: r.text }))).map((t, i) => {
               const name = t.reviewer_name || 'Customer'
               const initials = name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase()
               const stars = '★'.repeat(t.rating || 5)
@@ -410,6 +372,9 @@ export default function HomeClient({ blogPosts }: { blogPosts: HomeBlogPost[] })
               )
             })}
           </div>
+          <div style={{ textAlign: 'center', marginTop: 32 }}>
+            <a href={THUMBTACK_URL} target="_blank" rel="noopener noreferrer" className="btn-secondary">Read All {PROFILE.reviewCount} Reviews On Thumbtack</a>
+          </div>
         </div>
       </section>
 
@@ -418,7 +383,7 @@ export default function HomeClient({ blogPosts }: { blogPosts: HomeBlogPost[] })
         <div className="container">
           <div className="section-header center fade-in">
             <div className="section-label">Where We Work</div>
-            <h2 className="section-title">Lawn Care &amp; Junk Removal<br />Across the Bay Area</h2>
+            <h2 className="section-title">Lawn Care &amp; Junk Removal<br />Across the East Bay</h2>
             <p className="section-subtitle">We provide lawn mowing, junk hauling, landscaping, and yard cleanup services throughout Oakland, the East Bay, and surrounding communities. Don&apos;t see your city? Call us — we probably cover your area.</p>
           </div>
           <div className="areas-grid fade-in">
@@ -466,7 +431,7 @@ export default function HomeClient({ blogPosts }: { blogPosts: HomeBlogPost[] })
 
       {/* CTA Banner */}
       <section className="cta-banner">
-        <h2>Need Lawn Care or Junk Removal<br />in the Bay Area?</h2>
+        <h2>Need Lawn Care or Junk Removal<br />in the East Bay?</h2>
         <p>Get a free, no-obligation estimate for any lawn, landscaping, or hauling job. Most quotes are returned within the hour — same-day service available.</p>
         <button className="btn-white" onClick={() => openBooking()}>
           <svg width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
@@ -484,20 +449,20 @@ export default function HomeClient({ blogPosts }: { blogPosts: HomeBlogPost[] })
           <div className="fade-in" style={{ maxWidth: 720, margin: '0 auto' }}>
             {[
               {
-                q: 'How much does junk removal cost in the Bay Area?',
+                q: 'How much does junk removal cost in the East Bay?',
                 a: 'Most junk removal jobs in Oakland, Hayward, and the East Bay range from $150 to $500 depending on volume. We provide free, no-obligation estimates before any work begins — you\'ll know the exact price upfront with no hidden fees.',
               },
               {
                 q: 'Do you offer same-day junk removal?',
-                a: 'Yes. We offer same-day junk hauling and removal for most Bay Area locations when scheduled before noon. Call 341-260-0331 or book online for availability.',
+                a: 'Yes. We offer same-day junk hauling and removal for most East Bay locations when scheduled before noon. Call 341-260-0331 or book online for availability.',
               },
               {
                 q: 'How often should I have my lawn mowed?',
-                a: 'In the Bay Area\'s mild climate, most lawns need weekly mowing from March through October and bi-weekly service during the cooler months. We offer flexible scheduling — weekly, bi-weekly, or one-time service.',
+                a: 'In the East Bay\'s mild climate, most lawns need weekly mowing from March through October and bi-weekly service during the cooler months. We offer flexible scheduling — weekly, bi-weekly, or one-time service.',
               },
               {
                 q: 'What areas do you serve?',
-                a: 'We provide lawn care, junk removal, landscaping, and hauling services across Oakland, Berkeley, Richmond, Hayward, Fremont, San Leandro, Concord, Walnut Creek, Pleasanton, Dublin, and the greater Bay Area.',
+                a: 'We\'re based in Alameda and provide lawn care, junk removal, landscaping, and hauling services across Oakland, Berkeley, Richmond, Hayward, Fremont, San Leandro, Concord, Walnut Creek, Pleasanton, Dublin, and the rest of the East Bay.',
               },
               {
                 q: 'Is it cheaper to hire a junk removal company or rent a dumpster?',
@@ -551,7 +516,7 @@ export default function HomeClient({ blogPosts }: { blogPosts: HomeBlogPost[] })
           <div className="section-header center fade-in">
             <div className="section-label">Resources</div>
             <h2 className="section-title">Lawn Care Tips &amp; Hauling Guides</h2>
-            <p className="section-subtitle">Practical advice from our crew to help Bay Area homeowners maintain their properties and make smarter decisions about outdoor services.</p>
+            <p className="section-subtitle">Practical advice from our crew to help East Bay homeowners maintain their properties and make smarter decisions about outdoor services.</p>
           </div>
           <div className="blog-grid fade-in">
             {blogPosts.map((post) => (

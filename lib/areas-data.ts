@@ -9,7 +9,6 @@ export type AreaData = {
   popularServices: { name: string; slug: string; why: string }[]
   neighborhoods: string[]
   distanceNote: string
-  testimonial?: { text: string; name: string; location: string }
   faqs: { q: string; a: string }[]
 }
 
@@ -18,9 +17,9 @@ export const AREAS_DATA: Record<string, AreaData> = {
     slug: 'oakland',
     city: 'Oakland',
     metaTitle: 'Lawn Care & Junk Removal in Oakland, CA | JB Lawn Care & Hauling',
-    metaDescription: 'Professional lawn mowing, junk removal, landscaping, and yard cleanup in Oakland, CA. Locally based, fully insured. Same-day service available. Call 341-260-0331.',
+    metaDescription: 'Professional lawn mowing, junk removal, landscaping, and yard cleanup in Oakland, CA. Locally owned, fully insured. Same-day estimates available. Call 341-260-0331.',
     headline: 'Lawn Care & Junk Removal in Oakland, CA',
-    intro: "Oakland is home base for JB Lawn Care & Hauling. We know the neighborhoods, the terrain, and the unique property challenges that come with Oakland's mix of hillside homes, Craftsman bungalows, Victorian flats, and modern developments. Whether you're in the hills dealing with overgrown brush and fire hazard clearance, or in the flatlands needing weekly mowing and a garage cleanout, we're the crew Oakland homeowners and property managers call first.",
+    intro: "Oakland is right across the estuary from our Alameda home base, and it's where a lot of our work happens. We know the neighborhoods, the terrain, and the unique property challenges that come with Oakland's mix of hillside homes, Craftsman bungalows, Victorian flats, and modern developments. Whether you're in the hills dealing with overgrown brush and fire hazard clearance, or in the flatlands needing weekly mowing and a garage cleanout, we're the crew Oakland homeowners and property managers call first.",
     cityDetails: "Oakland properties come in every shape and size — from the steep, wooded lots in Montclair and the Oakland Hills to the compact urban yards in Temescal and Fruitvale. Hillside properties often need aggressive brush clearing and debris removal for fire safety compliance. Flatland homes benefit from regular mowing, edging, and seasonal cleanups to keep things looking sharp in neighborhoods where curb appeal matters. We also handle a high volume of junk hauling for Oakland landlords turning over rental units — furniture removal, appliance disposal, and full property cleanouts between tenants.",
     popularServices: [
       { name: 'Junk Removal & Hauling', slug: 'junk-hauling', why: 'Oakland landlords and homeowners constantly need fast junk removal for tenant turnovers, garage cleanouts, and property flips.' },
@@ -28,8 +27,7 @@ export const AREAS_DATA: Record<string, AreaData> = {
       { name: 'Yard Cleanup & Debris', slug: 'yard-cleanup', why: 'Hillside properties accumulate brush and debris fast — fire season prep and storm cleanup are year-round needs.' },
     ],
     neighborhoods: ['Montclair', 'Temescal', 'Rockridge', 'Fruitvale', 'Lake Merritt', 'Jack London', 'Piedmont Ave', 'Grand Lake', 'Dimond', 'Laurel'],
-    distanceNote: 'Based right here in the East Bay — Oakland is our home turf and where we do the majority of our work.',
-    testimonial: { text: "JB and his crew completely transformed our backyard. It went from an overgrown mess to something we actually want to spend time in. Reliable, fair prices, and great communication throughout.", name: 'Maria R.', location: 'Oakland, CA' },
+    distanceNote: 'Oakland is about 10 minutes from our home base in Alameda, through the Posey Tube or over the Park Street bridge.',
     faqs: [
       { q: 'How much does junk removal cost in Oakland?', a: 'Most Oakland junk removal jobs range from $150 to $500 depending on volume. Single items start around $75. We provide an exact quote before starting — no hidden fees.' },
       { q: 'Do you service the Oakland Hills?', a: 'Yes. We regularly work in Montclair, Skyline, and throughout the Oakland Hills. We have equipment suited for steep driveways and hillside access.' },
@@ -51,7 +49,7 @@ export const AREAS_DATA: Record<string, AreaData> = {
       { name: 'Bush & Hedge Trimming', slug: 'bush-trimming', why: 'Overgrown hedges are everywhere in SF\'s residential neighborhoods. Regular trimming keeps properties code-compliant and looking sharp.' },
     ],
     neighborhoods: ['Sunset', 'Richmond', 'Excelsior', 'Bayview', 'Noe Valley', 'Mission', 'Potrero Hill', 'Bernal Heights', 'Glen Park', 'Outer Sunset'],
-    distanceNote: 'We make regular runs into San Francisco from our East Bay base — typically a 25-35 minute drive depending on the neighborhood.',
+    distanceNote: 'San Francisco is about 25 to 35 minutes from our Alameda base over the Bay Bridge, depending on the neighborhood and traffic.',
     faqs: [
       { q: 'Do you service all of San Francisco?', a: 'Yes. We cover every SF neighborhood from the Sunset to Bayview. We\'re familiar with the city\'s parking restrictions, narrow streets, and access challenges.' },
       { q: 'Can you haul junk from apartments without elevator access?', a: 'Yes. We handle walk-ups, narrow staircases, and tight hallways regularly. Our crew brings the equipment needed to move heavy items safely from upper floors.' },
@@ -65,7 +63,7 @@ export const AREAS_DATA: Record<string, AreaData> = {
     metaTitle: 'Lawn Mowing & Junk Removal in Berkeley, CA | JB Lawn Care & Hauling',
     metaDescription: 'Weekly lawn mowing, junk hauling, landscaping, and yard cleanup in Berkeley, CA. Serving Berkeley Hills to Southside. Fully insured. Call 341-260-0331.',
     headline: 'Lawn Mowing & Property Care in Berkeley, CA',
-    intro: "Berkeley homeowners take pride in their properties — from the tree-lined streets of North Berkeley to the classic California bungalows in the Elmwood district. But between the hills, the mature trees, and yards that seem to grow faster than anywhere else in the Bay Area, keeping up with maintenance takes real effort. JB Lawn Care provides reliable weekly mowing, seasonal cleanups, junk hauling, and landscaping for Berkeley residents who want their property to look great without spending every weekend doing yard work.",
+    intro: "Berkeley homeowners take pride in their properties — from the tree-lined streets of North Berkeley to the classic California bungalows in the Elmwood district. But between the hills, the mature trees, and yards that seem to grow faster than anywhere else in the East Bay, keeping up with maintenance takes real effort. JB Lawn Care provides reliable weekly mowing, seasonal cleanups, junk hauling, and landscaping for Berkeley residents who want their property to look great without spending every weekend doing yard work.",
     cityDetails: "Berkeley's lush vegetation means lawns grow aggressively from spring through fall, and mature trees drop massive amounts of leaves and branches that need regular clearing. The Berkeley Hills require brush management for fire safety — similar to Oakland Hills but with denser vegetation and narrower access roads. In the flatlands, properties around UC Berkeley and in South Berkeley often need cleanouts between student tenants. We serve a large number of Berkeley landlords who need fast turnaround on junk removal and yard cleanup between leases.",
     popularServices: [
       { name: 'Lawn Mowing & Maintenance', slug: 'lawn-mowing', why: 'Berkeley\'s fertile soil and mild climate mean grass grows fast. Weekly mowing is essential from March through October.' },
@@ -73,8 +71,7 @@ export const AREAS_DATA: Record<string, AreaData> = {
       { name: 'Junk Removal & Hauling', slug: 'junk-hauling', why: 'Student housing turnovers and estate cleanouts keep junk removal demand high year-round in Berkeley.' },
     ],
     neighborhoods: ['North Berkeley', 'Elmwood', 'Claremont', 'Berkeley Hills', 'Southside', 'West Berkeley', 'Thousand Oaks', 'Lorin'],
-    distanceNote: 'Berkeley is right next door — about 10-15 minutes from our base. We have crews in Berkeley multiple days every week.',
-    testimonial: { text: "We've been using JB for weekly mowing for about six months now. They're always on time, the lawn looks perfect every single week, and I don't have to worry about a thing. Best decision I made.", name: 'Tanya N.', location: 'Berkeley, CA' },
+    distanceNote: 'Berkeley is about 20 minutes from our Alameda base, straight up I-880 and I-580.',
     faqs: [
       { q: 'How often should I mow in Berkeley?', a: 'Berkeley lawns typically need weekly mowing from March through October due to the fertile soil and mild temperatures. Bi-weekly works for the cooler months.' },
       { q: 'Do you do brush clearing in the Berkeley Hills?', a: 'Yes. We provide fire hazard vegetation management for Berkeley Hills properties. We clear brush, remove dead wood, and haul everything away.' },
@@ -96,7 +93,7 @@ export const AREAS_DATA: Record<string, AreaData> = {
       { name: 'Lawn Mowing & Maintenance', slug: 'lawn-mowing', why: 'Larger Richmond lots mean more lawn area — regular mowing keeps properties looking maintained and code-compliant.' },
     ],
     neighborhoods: ['Point Richmond', 'Marina Bay', 'Hilltop', 'El Cerrito border', 'Richmond Annex', 'Iron Triangle', 'Atchison Village'],
-    distanceNote: 'Richmond is about 20 minutes from our base. We service Richmond regularly throughout the week.',
+    distanceNote: 'Richmond is about 25 to 30 minutes from our Alameda base via I-580.',
     faqs: [
       { q: 'Do you work with property investors in Richmond?', a: 'Yes — a significant portion of our Richmond work is for investors and landlords who need fast property cleanouts, yard clearing, and ongoing maintenance between tenants.' },
       { q: 'Can you clean up a vacant lot in Richmond?', a: 'Absolutely. We clear overgrown vegetation, remove dumped junk and debris, and leave vacant lots clean and accessible. We work with both private owners and property management companies.' },
@@ -110,7 +107,7 @@ export const AREAS_DATA: Record<string, AreaData> = {
     metaTitle: 'Lawn Care & Junk Hauling in Hayward, CA | JB Lawn Care & Hauling',
     metaDescription: 'Professional lawn mowing, junk removal, landscaping, and dump trailer rental in Hayward, CA. Serving Hayward Hills to downtown. Call 341-260-0331.',
     headline: 'Lawn Care & Junk Hauling in Hayward, CA',
-    intro: "Hayward sits right in the heart of our service area, and we're on Hayward streets almost every day of the week. From the hillside homes above Cal State East Bay to the residential neighborhoods along Mission Blvd, JB Lawn Care provides lawn mowing, junk removal, landscaping, yard cleanups, and dump trailer rentals for Hayward homeowners and businesses. We know the area, we know the properties, and we get the job done right.",
+    intro: "Hayward is about 20 minutes down I-880 from our Alameda base, and it's one of the cities we work in most. From the hillside homes above Cal State East Bay to the residential neighborhoods along Mission Blvd, JB Lawn Care provides lawn mowing, junk removal, landscaping, yard cleanups, and dump trailer rentals for Hayward homeowners and businesses. We know the area, we know the properties, and we get the job done right.",
     cityDetails: "Hayward's diverse housing stock — from 1950s ranch homes to newer tract developments — means maintenance needs vary block by block. The hillside properties above CSUEB deal with steep terrain, brush management, and erosion. The flatland neighborhoods along Tennyson and Industrial Pkwy have standard residential lots that benefit from weekly mowing and seasonal cleanups. Hayward is also our most popular market for dump trailer rentals — homeowners tackling garage cleanouts and small renovation projects love the convenience of having a trailer dropped in their driveway.",
     popularServices: [
       { name: 'Lawn Mowing & Maintenance', slug: 'lawn-mowing', why: 'Hayward\'s suburban lots are ideal for regular mowing service — most customers are on weekly or bi-weekly plans.' },
@@ -118,11 +115,11 @@ export const AREAS_DATA: Record<string, AreaData> = {
       { name: 'Junk Removal & Hauling', slug: 'junk-hauling', why: 'Fast, same-day junk removal is consistently in demand across Hayward for both residential and commercial properties.' },
     ],
     neighborhoods: ['Hayward Hills', 'Downtown Hayward', 'Tennyson', 'South Hayward', 'Mission Blvd corridor', 'Jackson Triangle', 'Cherryland'],
-    distanceNote: 'Hayward is central to our service area — we have crews working in Hayward nearly every day.',
+    distanceNote: 'Hayward is about 20 to 25 minutes from our Alameda base via I-880.',
     faqs: [
       { q: 'Can I rent a dump trailer in Hayward?', a: 'Yes — Hayward is our most popular area for trailer rentals. It\'s a flat $550 with drop-off, pickup, and 1 ton of disposal included. Call 341-260-0331 to reserve.' },
       { q: 'Do you offer weekly lawn mowing in Hayward?', a: 'Yes. Weekly and bi-weekly mowing plans are our most popular service in Hayward. We assign a consistent crew to your property so the work is done the same way every visit.' },
-      { q: 'How fast can you do a junk removal in Hayward?', a: 'Same-day service is usually available in Hayward since we\'re in the area daily. Book before noon for same-day pickup.' },
+      { q: 'How fast can you do a junk removal in Hayward?', a: 'Same-day service is often available in Hayward, which is about 20 minutes from our Alameda base. Call before noon for the best chance at same-day pickup.' },
     ],
   },
 
@@ -132,7 +129,7 @@ export const AREAS_DATA: Record<string, AreaData> = {
     metaTitle: 'Lawn Care & Landscaping in Fremont, CA | JB Lawn Care & Hauling',
     metaDescription: 'Professional lawn mowing, landscaping, junk removal, and yard cleanup in Fremont, CA. Serving Niles, Mission San Jose, Irvington & more. Call 341-260-0331.',
     headline: 'Lawn Care & Landscaping Services in Fremont, CA',
-    intro: "Fremont is one of our fastest-growing service areas. The city's well-maintained residential neighborhoods, larger lot sizes, and active homeowner community make it an ideal market for professional lawn care and landscaping. JB Lawn Care serves Fremont homeowners across all five districts — from the historic charm of Niles to the hillside homes in Mission San Jose. We provide weekly mowing, full landscape installations, junk removal, and seasonal maintenance to keep Fremont properties looking their best.",
+    intro: "Fremont is one of the cities we serve at the south end of the East Bay. The city's well-maintained residential neighborhoods, larger lot sizes, and active homeowner community make it an ideal market for professional lawn care and landscaping. JB Lawn Care serves Fremont homeowners across all five districts — from the historic charm of Niles to the hillside homes in Mission San Jose. We provide weekly mowing, full landscape installations, junk removal, and seasonal maintenance to keep Fremont properties looking their best.",
     cityDetails: "Fremont properties tend to be larger than East Bay cities closer to Oakland, with many homes sitting on quarter-acre lots or bigger. That means more lawn, more hedges, and more maintenance. The Mission Hills and Warm Springs areas feature newer construction with designed landscapes that need regular upkeep. Niles and Centerville have older homes with mature trees and established plantings that benefit from seasonal cleanup and rejuvenation. Sod installation and full landscape redesigns are popular in Fremont, where homeowners invest in their outdoor spaces.",
     popularServices: [
       { name: 'Lawn Mowing & Maintenance', slug: 'lawn-mowing', why: 'Fremont\'s larger lots mean more lawn area. Weekly service is the standard for homeowners who want their property looking sharp.' },
@@ -140,7 +137,7 @@ export const AREAS_DATA: Record<string, AreaData> = {
       { name: 'Bush & Hedge Trimming', slug: 'bush-trimming', why: 'Fremont\'s HOA-conscious neighborhoods demand clean, well-maintained hedges and shrubs.' },
     ],
     neighborhoods: ['Niles', 'Mission San Jose', 'Irvington', 'Centerville', 'Warm Springs', 'Mission Hills'],
-    distanceNote: 'Fremont is about 25 minutes south of our base. We service Fremont multiple days per week with dedicated crews.',
+    distanceNote: 'Fremont is about 30 to 35 minutes south of our Alameda base via I-880.',
     faqs: [
       { q: 'Do you service all Fremont districts?', a: 'Yes — we cover Niles, Mission San Jose, Irvington, Centerville, Warm Springs, and all surrounding areas. No part of Fremont is outside our service range.' },
       { q: 'Can you do landscaping for HOA properties in Fremont?', a: 'Yes. We work with individual homeowners in HOA communities to maintain landscapes that meet community standards. We can also bid on common area maintenance contracts.' },
@@ -152,9 +149,9 @@ export const AREAS_DATA: Record<string, AreaData> = {
     slug: 'san-leandro',
     city: 'San Leandro',
     metaTitle: 'Junk Removal & Lawn Mowing in San Leandro, CA | JB Lawn Care & Hauling',
-    metaDescription: 'Reliable junk removal, lawn mowing, and yard cleanup in San Leandro, CA. Locally based, fully insured. Free estimates. Call 341-260-0331.',
+    metaDescription: 'Reliable junk removal, lawn mowing, and yard cleanup in San Leandro, CA. Locally owned, fully insured. Free estimates. Call 341-260-0331.',
     headline: 'Junk Removal & Lawn Care in San Leandro, CA',
-    intro: "San Leandro is right in our backyard — and that proximity means faster response times, same-day availability, and crews who know the neighborhoods inside and out. JB Lawn Care provides regular mowing, junk hauling, yard cleanups, and landscaping for San Leandro homeowners and property managers. We service everything from the historic Estudillo Estates area to the residential streets along East 14th and the Marina district.",
+    intro: "San Leandro is just south of our Alameda base, close enough for quick response times and same-day availability on many jobs. JB Lawn Care provides regular mowing, junk hauling, yard cleanups, and landscaping for San Leandro homeowners and property managers. We service everything from the historic Estudillo Estates area to the residential streets along East 14th and the Marina district.",
     cityDetails: "San Leandro's post-war housing stock — primarily ranch-style homes built in the 1940s-60s — comes with established trees, aging fences, and yards that need consistent attention. Many homeowners are dealing with deferred maintenance: overgrown side yards, accumulated junk in garages, and landscaping that hasn't been updated in decades. We do a lot of full-property refreshes in San Leandro — cleaning out the yard, hauling away junk, and installing fresh sod or mulch to bring properties back to life.",
     popularServices: [
       { name: 'Junk Removal & Hauling', slug: 'junk-hauling', why: 'San Leandro homeowners frequently clear out garages, sheds, and backyards that have accumulated years of junk.' },
@@ -162,9 +159,9 @@ export const AREAS_DATA: Record<string, AreaData> = {
       { name: 'Mulching & Bed Maintenance', slug: 'mulching', why: 'Fresh mulch and clean beds are a fast, affordable way to update the look of older San Leandro landscaping.' },
     ],
     neighborhoods: ['Estudillo Estates', 'Washington Manor', 'Marina', 'Broadmoor', 'Bay-O-Vista', 'Downtown San Leandro'],
-    distanceNote: 'San Leandro borders our home base — response times are typically under 30 minutes, and same-day service is almost always available.',
+    distanceNote: 'San Leandro is about 15 minutes from our Alameda base via I-880.',
     faqs: [
-      { q: 'How fast can you get to San Leandro?', a: 'San Leandro is our closest service area. We can typically be on-site within a few hours for same-day jobs, and next-day for scheduled work.' },
+      { q: 'How fast can you get to San Leandro?', a: 'San Leandro is about 15 minutes from our Alameda base. We can often be on-site within a few hours for same-day jobs, and next-day for scheduled work.' },
       { q: 'Do you offer recurring mowing in San Leandro?', a: 'Yes. Most San Leandro clients are on weekly mowing plans. We assign a consistent crew and day so you always know when to expect us.' },
       { q: 'Can you clean out a whole house in San Leandro?', a: 'Yes. We handle full estate cleanouts, pre-sale clearing, and whole-property junk removal. Multiple truckloads in a single day if needed.' },
     ],
@@ -184,11 +181,11 @@ export const AREAS_DATA: Record<string, AreaData> = {
       { name: 'Landscaping & Sod Installation', slug: 'landscaping', why: 'Many Concord homeowners upgrade to drought-tolerant landscaping or fresh sod to combat brown, patchy lawns.' },
     ],
     neighborhoods: ['Dana Estates', 'Ellis Lake', 'Crossings', 'Sun Terrace', 'Montevideo', 'Concord BART area', 'Todos Santos'],
-    distanceNote: 'Concord is about 30 minutes from our base via Highway 24 or 680. We service Concord on dedicated days each week.',
+    distanceNote: 'Concord is about 30 to 35 minutes from our Alameda base via Highway 24 and I-680.',
     faqs: [
       { q: 'Do you adjust mowing for Concord\'s hotter climate?', a: 'Yes. We raise cutting height during summer to reduce stress on lawns in Concord\'s warmer temperatures. We also recommend appropriate watering schedules for the inland climate.' },
       { q: 'Can you do a full yard cleanup in Concord?', a: 'Absolutely. We handle overgrown lots, storm cleanup, and seasonal clearing throughout Concord. All debris is hauled away.' },
-      { q: 'Do you serve Concord regularly?', a: 'Yes — we have dedicated service days for Concord and the greater Contra Costa area. Scheduling is consistent and reliable.' },
+      { q: 'Do you serve Concord regularly?', a: 'Yes. Concord is about 30 to 35 minutes from our Alameda base, and we group Contra Costa jobs so scheduling stays consistent.' },
     ],
   },
 
@@ -206,7 +203,7 @@ export const AREAS_DATA: Record<string, AreaData> = {
       { name: 'Bush & Hedge Trimming', slug: 'bush-trimming', why: 'Well-shaped hedges and shrubs are essential to Walnut Creek\'s polished residential aesthetic.' },
     ],
     neighborhoods: ['Rossmoor', 'Northgate', 'Saranap', 'Parkmead', 'Indian Valley', 'Waldon area', 'Downtown WC'],
-    distanceNote: 'Walnut Creek is about 25 minutes via Highway 24. We service the area on dedicated days to minimize transit and maximize efficiency.',
+    distanceNote: 'Walnut Creek is about 25 to 30 minutes from our Alameda base via Highway 24.',
     faqs: [
       { q: 'Do you service Rossmoor in Walnut Creek?', a: 'Yes. We work with individual homeowners inside the Rossmoor community. We\'re familiar with the community\'s access procedures and maintain properties to Rossmoor\'s standards.' },
       { q: 'What makes your service right for Walnut Creek properties?', a: 'We provide detail-oriented maintenance — precision edging, proper trimming cuts, thorough cleanup. Walnut Creek properties deserve more than a quick mow-and-go, and that\'s what we deliver.' },
@@ -228,7 +225,7 @@ export const AREAS_DATA: Record<string, AreaData> = {
       { name: 'Landscaping & Sod Installation', slug: 'landscaping', why: 'Pleasanton homeowners regularly invest in landscape upgrades and seasonal planting refreshes.' },
     ],
     neighborhoods: ['Ruby Hill', 'Vintage Hills', 'Val Vista', 'Pleasanton Heights', 'Birdland', 'Downtown Pleasanton'],
-    distanceNote: 'Pleasanton is about 30 minutes via 580/680. We service the Tri-Valley area on dedicated days.',
+    distanceNote: 'Pleasanton is about 35 minutes from our Alameda base via I-580.',
     faqs: [
       { q: 'Do you meet HOA maintenance standards in Pleasanton?', a: 'Yes. We\'re familiar with common Pleasanton HOA requirements and maintain properties to meet or exceed those standards.' },
       { q: 'How do you handle Pleasanton\'s summer heat?', a: 'We adjust mowing height during peak summer to protect lawns from heat stress. We also recommend watering schedules appropriate for the Tri-Valley climate.' },
@@ -250,7 +247,7 @@ export const AREAS_DATA: Record<string, AreaData> = {
       { name: 'Yard Cleanup & Debris', slug: 'yard-cleanup', why: 'Seasonal cleanups keep Dublin properties looking sharp, especially in neighborhoods with mature trees.' },
     ],
     neighborhoods: ['East Dublin', 'West Dublin', 'Dublin Ranch', 'Positano', 'Fallon Village', 'Downtown Dublin'],
-    distanceNote: 'Dublin is about 30 minutes via 580. We service Dublin on the same days as Pleasanton for route efficiency.',
+    distanceNote: 'Dublin is about 30 to 35 minutes from our Alameda base via I-580.',
     faqs: [
       { q: 'Do you service new construction homes in Dublin?', a: 'Yes. We maintain landscapes in Dublin\'s newer developments, keeping builder-installed sod, plants, and beds in top condition.' },
       { q: 'Can you do junk removal for a Dublin move?', a: 'Absolutely. Moving cleanouts are one of our most common Dublin requests. We haul away everything you don\'t want to take with you.' },
@@ -272,11 +269,11 @@ export const AREAS_DATA: Record<string, AreaData> = {
       { name: 'Bush & Hedge Trimming', slug: 'bush-trimming', why: 'Overgrown hedges block views and crowd walkways in Daly City\'s tight residential layouts.' },
     ],
     neighborhoods: ['Westlake', 'Serramonte', 'Broadmoor Village', 'Hillside', 'Top of the Hill', 'St. Francis Heights'],
-    distanceNote: 'Daly City is about 30 minutes from our base. We service Daly City on the same runs as San Francisco jobs.',
+    distanceNote: 'Daly City is about 35 to 40 minutes from our Alameda base over the Bay Bridge.',
     faqs: [
       { q: 'Do you account for Daly City\'s foggy climate?', a: 'Yes. Daly City\'s coastal fog creates different growing conditions. We adjust mowing frequency and height based on actual lawn growth, not a fixed calendar.' },
       { q: 'Can you fit a trailer in Daly City\'s narrow streets?', a: 'We use appropriately sized equipment for Daly City\'s tighter streets and driveways. Our crew is experienced with compact access situations.' },
-      { q: 'Is Daly City too far from your service area?', a: 'Not at all. We service Daly City regularly, typically on the same days as our San Francisco runs.' },
+      { q: 'Is Daly City too far from your service area?', a: 'Not at all. Daly City is about 35 to 40 minutes from our Alameda base, and we usually pair Daly City jobs with San Francisco work.' },
     ],
   },
   'union-city': {
@@ -285,7 +282,7 @@ export const AREAS_DATA: Record<string, AreaData> = {
     metaTitle: 'Lawn Care & Junk Removal in Union City, CA | JB Lawn Care & Hauling',
     metaDescription: 'Professional lawn mowing, junk removal, landscaping, and yard cleanup in Union City, CA. Serving Decoto, Alvarado & more. Fully insured. Call 341-260-0331.',
     headline: 'Lawn Care & Junk Removal in Union City, CA',
-    intro: "Union City sits right between Hayward and Fremont, smack in the middle of our busiest service corridor. That means Union City homeowners get some of our fastest response times and most consistent scheduling. From the established homes in Decoto to the newer developments near Union Landing, JB Lawn Care handles weekly mowing, junk removal, yard cleanups, and landscaping for Union City residents who want dependable service without the runaround.",
+    intro: "Union City sits right between Hayward and Fremont, about 25 minutes down I-880 from our Alameda base. From the established homes in Decoto to the newer developments near Union Landing, JB Lawn Care handles weekly mowing, junk removal, yard cleanups, and landscaping for Union City residents who want dependable service without the runaround.",
     cityDetails: "Union City's housing is a mix of 1960s-70s tract homes in the Decoto and Alvarado districts and newer construction closer to the BART station and Union Landing shopping area. Lots tend to be modest suburban size with both front and back yards. Many Union City families have busy schedules and simply want a reliable crew that shows up the same day every week and keeps things looking sharp. We also see steady demand for junk hauling here, garage cleanouts, old furniture and appliance removal, and yard debris clearing after home projects. The flat terrain makes most jobs straightforward and efficient.",
     popularServices: [
       { name: 'Lawn Mowing & Maintenance', slug: 'lawn-mowing', why: 'Union City\'s suburban lots are ideal for weekly and bi-weekly mowing plans, our most-requested service in the area.' },
@@ -293,10 +290,9 @@ export const AREAS_DATA: Record<string, AreaData> = {
       { name: 'Yard Cleanup & Debris', slug: 'yard-cleanup', why: 'Seasonal cleanups and post-project debris removal keep Union City properties looking maintained year-round.' },
     ],
     neighborhoods: ['Decoto', 'Alvarado', 'Union Landing', 'New Haven', 'Old Alvarado', 'Cabello'],
-    distanceNote: 'Union City is central to our service corridor between Hayward and Fremont, we have crews passing through nearly every day, so response times are fast.',
-    testimonial: { text: "Signed up for bi-weekly mowing and it's been flawless. Same crew, same day, yard always looks great. They even hauled off a bunch of old fence boards I had piled up without me having to ask twice.", name: 'David L.', location: 'Union City, CA' },
+    distanceNote: 'Union City is about 25 to 30 minutes from our Alameda base via I-880.',
     faqs: [
-      { q: 'How quickly can you get to Union City?', a: 'Union City is right in the middle of our Hayward-to-Fremont route, so we\'re in the area almost daily. Same-day junk removal is usually available when booked before noon, and scheduled mowing is next-day in most cases.' },
+      { q: 'How quickly can you get to Union City?', a: 'Union City is about 25 to 30 minutes from our Alameda base. Same-day junk removal is often available when you call before noon, and scheduled mowing is usually next-day.' },
       { q: 'Do you offer recurring mowing in Union City?', a: 'Yes. Weekly and bi-weekly plans are our most popular Union City service. You get a consistent crew and service day so you always know when to expect us.' },
       { q: 'Can you clear out a garage or yard in Union City?', a: 'Absolutely. Garage cleanouts, furniture and appliance removal, and yard debris clearing are common Union City jobs. We provide an exact quote before we start and haul everything away.' },
     ],
@@ -316,7 +312,7 @@ export const AREAS_DATA: Record<string, AreaData> = {
       { name: 'Bush & Hedge Trimming', slug: 'bush-trimming', why: 'Mature plantings and hillside vegetation require regular trimming to stay controlled and safe.' },
     ],
     neighborhoods: ['The Village', 'Palomares', 'Five Canyons', 'Proctor', 'Jensen Ranch', 'Chabot Park', 'Redwood Canyon'],
-    distanceNote: 'Castro Valley is about 15-20 minutes from our base. We service the area regularly, including the hillside and canyon properties that need specialized access.',
+    distanceNote: 'Castro Valley is about 20 to 25 minutes from our Alameda base via I-580, including the hillside and canyon properties that need special access.',
     faqs: [
       { q: 'Do you do fire hazard brush clearing in Castro Valley?', a: 'Yes. Many Castro Valley hill and canyon properties need defensible-space clearing. We remove brush, dead vegetation, and overgrowth to help you meet fire safety requirements, and we haul all of it away.' },
       { q: 'Can you handle large hillside lots off Palomares?', a: 'Absolutely. We\'re equipped for steep terrain and larger acreage. We regularly work the hillside and canyon properties around Palomares, Five Canyons, and Redwood Canyon.' },
@@ -330,7 +326,7 @@ export const AREAS_DATA: Record<string, AreaData> = {
     metaTitle: 'Lawn Mowing & Junk Removal in San Lorenzo, CA | JB Lawn Care & Hauling',
     metaDescription: 'Reliable lawn mowing, junk removal, and yard cleanup in San Lorenzo, CA. Serving the Village, Hesperian & Ashland border. Free estimates. Call 341-260-0331.',
     headline: 'Lawn Care & Hauling in San Lorenzo, CA',
-    intro: "San Lorenzo is one of our closest and most-served communities, tucked between San Leandro and Hayward. The area's classic post-war homes and tight-knit neighborhoods mean curb appeal matters, and JB Lawn Care keeps San Lorenzo properties looking their best with regular mowing, junk removal, yard cleanups, and mulching. Because we're right nearby, San Lorenzo residents get quick response times and same-day availability on most jobs.",
+    intro: "San Lorenzo is tucked between San Leandro and Hayward, about 15 to 20 minutes from our Alameda base. The area's classic post-war homes and tight-knit neighborhoods mean curb appeal matters, and JB Lawn Care keeps San Lorenzo properties looking their best with regular mowing, junk removal, yard cleanups, and mulching. Being that close means quick response times and same-day availability on many jobs.",
     cityDetails: "San Lorenzo is known for its historic San Lorenzo Village, one of the earliest planned suburban communities in the country, with rows of well-kept mid-century homes on modest, uniform lots. These properties look fantastic when maintained and noticeably rough when they're not, since the houses sit close together and every yard is visible. That makes regular mowing, edging, and hedge trimming especially valuable here. We also handle a lot of junk removal for San Lorenzo homeowners clearing out garages, sheds, and decades of accumulated stuff, plus fresh mulch and bed cleanups that instantly update the look of these older properties.",
     popularServices: [
       { name: 'Lawn Mowing & Maintenance', slug: 'lawn-mowing', why: 'San Lorenzo Village\'s close-set homes make regular mowing essential, every yard is visible from the street.' },
@@ -338,9 +334,9 @@ export const AREAS_DATA: Record<string, AreaData> = {
       { name: 'Mulching & Bed Maintenance', slug: 'mulching', why: 'Fresh mulch and clean beds are a fast, affordable way to refresh San Lorenzo\'s older landscaping.' },
     ],
     neighborhoods: ['San Lorenzo Village', 'Hesperian corridor', 'Washington Manor border', 'Bockman', 'Lorenzo Manor', 'Ashland border'],
-    distanceNote: 'San Lorenzo is minutes from our base, bordering San Leandro. Response times are among our fastest and same-day service is almost always available.',
+    distanceNote: 'San Lorenzo is about 15 to 20 minutes from our Alameda base via I-880.',
     faqs: [
-      { q: 'How fast can you get to San Lorenzo?', a: 'Very fast, San Lorenzo borders our home base. Same-day service is almost always available for junk removal, and scheduled mowing is typically next-day.' },
+      { q: 'How fast can you get to San Lorenzo?', a: 'Fast. San Lorenzo is about 15 to 20 minutes from our Alameda base. Same-day junk removal is often available, and scheduled mowing is usually next-day.' },
       { q: 'Do you maintain homes in San Lorenzo Village?', a: 'Yes, the Village is one of our core San Lorenzo areas. We know the uniform lot layouts well and keep the close-set homes looking clean with regular mowing, edging, and trimming.' },
       { q: 'Can you refresh old landscaping in San Lorenzo?', a: 'Absolutely. Fresh mulch, cleaned-up beds, and trimmed hedges do wonders for San Lorenzo\'s older mid-century properties. We can transform the look of a tired yard in a single visit.' },
     ],
@@ -352,7 +348,7 @@ export const AREAS_DATA: Record<string, AreaData> = {
     metaTitle: 'Lawn Care & Junk Removal in Alameda, CA | JB Lawn Care & Hauling',
     metaDescription: 'Professional lawn mowing, junk removal, hedge trimming, and yard cleanup in Alameda, CA. Serving the Gold Coast, Bay Farm & West End. Call 341-260-0331.',
     headline: 'Lawn Care & Junk Removal on Alameda Island, CA',
-    intro: "Alameda's island setting, historic Victorians, and tree-lined streets give it a character all its own, plus a set of maintenance needs that reward a crew who understands the area. JB Lawn Care serves Alameda homeowners with lawn mowing, junk removal, hedge trimming, and yard cleanups across the whole island, from the stately Gold Coast homes to the newer Bay Farm developments. We know the bridges, the parking, and the tight Victorian side yards that make Alameda jobs a little different.",
+    intro: "Alameda is home base for JB Lawn Care & Hauling. The island setting, historic Victorians, and tree-lined streets give it a character all its own, plus a set of maintenance needs that reward a crew who knows the area. JB Lawn Care serves Alameda homeowners with lawn mowing, junk removal, hedge trimming, and yard cleanups across the whole island, from the stately Gold Coast homes to the newer Bay Farm developments. We know the bridges, the parking, and the tight Victorian side yards that make Alameda jobs a little different.",
     cityDetails: "Alameda is a true island, connected by bridges and a tube, and that geography shapes how we work here. The Gold Coast and East End are full of beautifully preserved Victorian and Edwardian homes with mature gardens, ornate hedges, and narrow side yards that need careful, detail-oriented maintenance. The West End and Bay Farm Island have a mix of mid-century homes and newer developments with more standard suburban yards. Salt air and the island's mild, breezy climate keep lawns growing steadily much of the year. Junk removal is a frequent request too, especially for the older homes where basements, garages, and side yards accumulate decades of belongings.",
     popularServices: [
       { name: 'Lawn Mowing & Maintenance', slug: 'lawn-mowing', why: 'Alameda\'s mild island climate keeps grass growing much of the year, making regular mowing a steady need across the island.' },
@@ -360,10 +356,9 @@ export const AREAS_DATA: Record<string, AreaData> = {
       { name: 'Junk Removal & Hauling', slug: 'junk-hauling', why: 'Older Alameda homes with basements and garages generate frequent cleanout and hauling requests.' },
     ],
     neighborhoods: ['Gold Coast', 'East End', 'West End', 'Bay Farm Island', 'Bronze Coast', 'Fernside', 'Marina Village', 'Alameda Point'],
-    distanceNote: 'Alameda is just across the estuary, about 15-20 minutes from our base via the Park Street or High Street bridges. We service the island regularly.',
-    testimonial: { text: "Our Victorian has these huge old hedges and a really tight side yard that other companies wouldn't touch. JB's crew handled it perfectly and cleaned up every last clipping. Finally found people who get it.", name: 'Ellen S.', location: 'Alameda, CA' },
+    distanceNote: 'Alameda is our home base, so island jobs get our fastest response times.',
     faqs: [
-      { q: 'Do you service all of Alameda Island?', a: 'Yes, from the Gold Coast and East End to the West End and Bay Farm Island. We cross the bridges regularly and know how to handle the island\'s parking and access.' },
+      { q: 'Do you service all of Alameda Island?', a: 'Yes, from the Gold Coast and East End to the West End and Bay Farm Island. We\'re based on the island, so we know its parking and access.' },
       { q: 'Can you work on Alameda\'s historic homes with narrow access?', a: 'Absolutely. Tight Victorian side yards and narrow access are common on Alameda, and our crew is experienced with them. We bring appropriately sized equipment and take care around older homes and gardens.' },
       { q: 'Do you handle the mature hedges on older Alameda properties?', a: 'Yes. Shaping and maintaining the ornate, established hedges on Alameda\'s historic homes is one of our specialties here. Regular trimming keeps them healthy and looking their best.' },
     ],
@@ -375,7 +370,7 @@ export const AREAS_DATA: Record<string, AreaData> = {
     metaTitle: 'Lawn Care & Junk Removal in Vallejo, CA | JB Lawn Care & Hauling',
     metaDescription: 'Lawn mowing, junk removal, yard cleanup, and landscaping in Vallejo, CA. Serving Glen Cove, Hiddenbrooke & downtown. Free estimates. Call 341-260-0331.',
     headline: 'Lawn Care & Junk Removal in Vallejo, CA',
-    intro: "Vallejo homeowners have long had trouble finding a lawn and hauling crew willing to make the trip and actually show up reliably. JB Lawn Care serves Vallejo with dependable mowing, junk removal, yard cleanups, and landscaping, we schedule Vallejo jobs on dedicated route days so you get consistent, on-time service. From the waterfront homes in Glen Cove to the hillside neighborhoods of Hiddenbrooke, we keep Vallejo properties clean and well-maintained.",
+    intro: "Vallejo homeowners have long had trouble finding a lawn and hauling crew willing to make the trip and actually show up reliably. JB Lawn Care serves Vallejo with dependable mowing, junk removal, yard cleanups, and landscaping, we group Vallejo jobs on the same days so you get consistent, on-time service. From the waterfront homes in Glen Cove to the hillside neighborhoods of Hiddenbrooke, we keep Vallejo properties clean and well-maintained.",
     cityDetails: "Vallejo's varied terrain runs from the historic downtown and waterfront near the Mare Island strait to the newer hillside developments in Hiddenbrooke and the established neighborhoods around Glen Cove. Housing ranges from classic older homes with mature yards to modern tract developments with designed landscapes. The Solano County climate runs warmer and drier than the inner East Bay, so lawns need proper mowing height and watering guidance to stay green through summer. We handle a healthy mix of recurring mowing, full-property cleanouts for the area's active real estate and rental market, and landscaping for homeowners upgrading their outdoor spaces. Because Vallejo is a bit farther out, we group jobs onto set days to keep service reliable and efficient.",
     popularServices: [
       { name: 'Lawn Mowing & Maintenance', slug: 'lawn-mowing', why: 'Vallejo\'s warm, dry summers make proper mowing height and frequency essential to keep lawns from browning out.' },
@@ -383,9 +378,9 @@ export const AREAS_DATA: Record<string, AreaData> = {
       { name: 'Landscaping & Sod Installation', slug: 'landscaping', why: 'Vallejo homeowners frequently upgrade to fresh sod or drought-tolerant landscaping to handle the drier Solano climate.' },
     ],
     neighborhoods: ['Glen Cove', 'Hiddenbrooke', 'Mare Island', 'Downtown Vallejo', 'Country Club Crest', 'St. Vincent Hill', 'Vallejo Heights'],
-    distanceNote: 'Vallejo is farther out than most of our service area, roughly 40-50 minutes north across the Carquinez Bridge. We schedule Vallejo jobs on dedicated route days to keep service reliable and on-time, so a little advance notice helps us fit you in.',
+    distanceNote: 'Vallejo is farther out than most of our service area, roughly 40 to 45 minutes north of our Alameda base via I-80. We group Vallejo jobs together to keep service on time, so a little advance notice helps us fit you in.',
     faqs: [
-      { q: 'Do you really service Vallejo? It seems far.', a: 'Yes, we service Vallejo regularly. It\'s farther out than the East Bay, so we group Vallejo jobs onto dedicated route days rather than one-off trips. Book a little ahead and we\'ll get you on the schedule, the service is just as reliable as anywhere else we work.' },
+      { q: 'Do you really service Vallejo? It seems far.', a: 'Yes. It\'s farther out than the East Bay, about 40 to 45 minutes from our Alameda base, so we group Vallejo jobs together rather than making one-off trips. Book a little ahead and we\'ll get you on the schedule, the service is just as reliable as anywhere else we work.' },
       { q: 'How do you handle Vallejo\'s hotter, drier climate?', a: 'We raise mowing height during summer to protect lawns from heat stress and recommend watering schedules suited to the Solano County climate. For lawns that struggle in the heat, we can install drought-tolerant landscaping or fresh sod.' },
       { q: 'Can you do a full property cleanout in Vallejo?', a: 'Absolutely. Full cleanouts for resale, rental turnovers, and estate clearing are common Vallejo jobs. We haul away everything, multiple truckloads in a day if needed, and leave the property clean.' },
     ],
