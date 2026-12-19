@@ -3,7 +3,7 @@
 import { useEffect } from 'react'
 import Link from 'next/link'
 import { useBooking } from '../../../../components/BookingContext'
-import type { ServiceData } from '../../../../lib/services-data'
+import { BOOKING_NAMES, type ServiceData } from '../../../../lib/services-data'
 
 export default function ServicePageClient({
   service,
@@ -13,6 +13,9 @@ export default function ServicePageClient({
   serviceNames: Record<string, string>
 }) {
   const { openBooking } = useBooking()
+  // Every Book button on this page opens the form with this service already picked
+  const book = () => openBooking(BOOKING_NAMES[service.slug])
+  const dd = service.deepDive
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -33,7 +36,7 @@ export default function ServicePageClient({
             <h1 className="service-hero-h1">{service.headline}</h1>
             <p className="service-hero-sub">{service.subheadline}</p>
             <div className="service-hero-actions">
-              <button className="btn-primary" onClick={openBooking}>
+              <button className="btn-primary" onClick={book}>
                 <svg width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
                 Get a Free Estimate
               </button>
@@ -67,6 +70,24 @@ export default function ServicePageClient({
               </div>
             </div>
 
+            {/* Clogged vs clear diagram (explainer services) */}
+            {dd && !service.beforeAfterPhoto && (
+              <div className="service-before-after">
+                <div className="service-ba-pair dd-pair">
+                  <figure className="service-ba-img dd-diagram">
+                    <span className="service-ba-badge before">{dd.diagram.beforeTitle}</span>
+                    <img src={dd.diagram.before} alt={`Illustration: ${dd.diagram.beforeText}`} />
+                    <figcaption>{dd.diagram.beforeText}</figcaption>
+                  </figure>
+                  <figure className="service-ba-img dd-diagram">
+                    <span className="service-ba-badge after">{dd.diagram.afterTitle}</span>
+                    <img src={dd.diagram.after} alt={`Illustration: ${dd.diagram.afterText}`} />
+                    <figcaption>{dd.diagram.afterText}</figcaption>
+                  </figure>
+                </div>
+              </div>
+            )}
+
             {/* Before/After */}
             {service.beforeAfterPhoto && (
               <div className="service-before-after">
@@ -87,7 +108,88 @@ export default function ServicePageClient({
         </div>
       </section>
 
-      {/* How It Works */}
+      {dd && (
+        <>
+          {/* Why it matters: sourced reasons */}
+          <section className="section" id="why" style={{ background: 'var(--off-white)' }}>
+            <div className="container">
+              <div className="section-header center fade-in">
+                <div className="section-label">{dd.why.label}</div>
+                <h2 className="section-title">{dd.why.title}</h2>
+                <p className="section-subtitle">{dd.why.intro}</p>
+              </div>
+              <div className="dd-why-grid fade-in">
+                {dd.why.points.map((pt, i) => (
+                  <div key={pt.title} className={`dd-why-card dd-tone-${i % 4}`}>
+                    <h3>{pt.title}</h3>
+                    <p>{pt.text}</p>
+                    <div className="dd-sources">
+                      {pt.sources.map((src) => (
+                        <a key={src.url} href={src.url} target="_blank" rel="noopener noreferrer">{src.label} ↗</a>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <div className="dd-photos fade-in">
+                {dd.photos.map((ph) => (
+                  <figure key={ph.src} className="dd-photo">
+                    <img src={ph.src} alt={ph.alt} loading="lazy" />
+                    <figcaption>{ph.caption}</figcaption>
+                  </figure>
+                ))}
+              </div>
+              <p className="dd-photo-note">Stock photos, shown to explain the problem.</p>
+            </div>
+          </section>
+
+          {/* How JB does it */}
+          <section className="section" style={{ background: 'var(--white)' }}>
+            <div className="container">
+              <div className="section-header center fade-in">
+                <div className="section-label">{dd.process.label}</div>
+                <h2 className="section-title">{dd.process.title}</h2>
+                <p className="section-subtitle">{dd.process.intro}</p>
+              </div>
+              <div className="dd-process fade-in">
+                {dd.process.steps.map((st, i) => (
+                  <div key={st.title} className="dd-process-step">
+                    <div className="service-step-num">{i + 1}</div>
+                    <div>
+                      <h3>{st.title}</h3>
+                      <p>{st.desc}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <div className="fade-in" style={{ textAlign: 'center', marginTop: 32 }}>
+                <button className="btn-primary" onClick={book}>Book {service.title}</button>
+              </div>
+            </div>
+          </section>
+
+          {/* When to book */}
+          <section className="section" style={{ background: 'var(--green-darkest)', color: 'var(--white)' }}>
+            <div className="container">
+              <div className="section-header center fade-in">
+                <div className="section-label" style={{ color: 'var(--yellow)' }}>{dd.timing.label}</div>
+                <h2 className="section-title" style={{ color: 'var(--white)' }}>{dd.timing.title}</h2>
+              </div>
+              <div className="dd-timing fade-in">
+                {dd.timing.items.map((t, i) => (
+                  <div key={t.when} className="dd-timing-card">
+                    <span className={`dd-timing-pill dd-pill-${i % 3}`}>{t.when}</span>
+                    <p>{t.why}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+        </>
+      )}
+
+      {/* How It Works (services without a detailed process) */}
+      {!dd && (
       <section className="section" style={{ background: 'var(--off-white)' }}>
         <div className="container">
           <div className="section-header center fade-in">
@@ -104,6 +206,7 @@ export default function ServicePageClient({
           </div>
         </div>
       </section>
+      )}
 
       {/* Pricing */}
       <section className="section" style={{ background: 'var(--white)' }}>
@@ -112,7 +215,7 @@ export default function ServicePageClient({
             <div className="service-pricing-content">
               <h2>Pricing</h2>
               <p>{service.pricingContext}</p>
-              <button className="btn-primary" onClick={openBooking} style={{ marginTop: 24 }}>
+              <button className="btn-primary" onClick={book} style={{ marginTop: 24 }}>
                 Get Your Free Estimate →
               </button>
             </div>
@@ -166,7 +269,7 @@ export default function ServicePageClient({
       <section className="cta-banner">
         <h2>Ready to Get Started?</h2>
         <p>Get a free, no-obligation estimate for {service.title.toLowerCase()}. Most quotes returned within the hour.</p>
-        <button className="btn-white" onClick={openBooking}>
+        <button className="btn-white" onClick={book}>
           <svg width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
           Book Your Free Estimate
         </button>
@@ -204,10 +307,10 @@ export default function ServicePageClient({
                   className="area-tag"
                   style={{ padding: '10px 18px' }}
                 >
-                  {area.charAt(0).toUpperCase() + area.slice(1).replace('-', ' ')}
+                  {area.split('-').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ')}
                 </Link>
               ))}
-              <Link href="/#areas" className="area-tag" style={{ padding: '10px 18px' }}>
+              <Link href="/areas" className="area-tag" style={{ padding: '10px 18px' }}>
                 + All Service Areas
               </Link>
             </div>

@@ -4,8 +4,11 @@ import { useEffect } from 'react'
 import Link from 'next/link'
 import { useBooking } from '../../../../components/BookingContext'
 import { AREAS_DATA, type AreaData } from '../../../../lib/areas-data'
+import type { AreaLocal } from '../../../../lib/areas-local'
+import { SERVICES_DATA } from '../../../../lib/services-data'
+import { reviewFor, PROFILE, THUMBTACK_URL } from '../../../../lib/reviews'
 
-export default function AreaPageClient({ area }: { area: AreaData }) {
+export default function AreaPageClient({ area, local }: { area: AreaData; local: AreaLocal | null }) {
   const { openBooking } = useBooking()
 
   useEffect(() => {
@@ -26,6 +29,9 @@ export default function AreaPageClient({ area }: { area: AreaData }) {
       <section className="service-hero">
         <div className="container">
           <div className="service-hero-inner fade-in">
+            <nav aria-label="Breadcrumb" className="area-breadcrumb">
+              <Link href="/">Home</Link><span>/</span><Link href="/areas">Service Areas</Link><span>/</span><span aria-current="page">{area.city}</span>
+            </nav>
             <div className="section-label">Service Area</div>
             <h1 className="service-hero-h1">{area.headline}</h1>
             <p className="service-hero-sub">{area.distanceNote}</p>
@@ -49,12 +55,48 @@ export default function AreaPageClient({ area }: { area: AreaData }) {
           <div className="fade-in" style={{ maxWidth: 800, margin: '0 auto' }}>
             <p className="service-intro-text">{area.intro}</p>
             <p className="service-intro-text" style={{ marginTop: 20 }}>{area.cityDetails}</p>
+            {local && (
+              <div className="area-glance">
+                <span className="area-pill area-pill-green">{local.county}</span>
+                <span className="area-pill area-pill-blue">Water: {local.water}</span>
+                <span className="area-pill area-pill-yellow">{local.summary}</span>
+              </div>
+            )}
           </div>
         </div>
       </section>
 
+      {/* Local rules: real, sourced city programs so every city page is genuinely different */}
+      {local && local.facts.length > 0 && (
+        <section className="section" style={{ background: 'var(--off-white)' }}>
+          <div className="container">
+            <div className="section-header center fade-in">
+              <div className="section-label">Local Rules</div>
+              <h2 className="section-title">Getting Rid of Junk and Yard Waste in {area.city}</h2>
+              <p className="section-subtitle">What {area.city} and its hauler already give you for free, and when it makes sense to call a crew instead.</p>
+            </div>
+            <div className="area-facts fade-in">
+              {local.facts.map((f) => (
+                <div key={f.q} className="area-fact">
+                  <h3>{f.q}</h3>
+                  <p>{f.a}</p>
+                  <a href={f.source.url} {...(f.source.url.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})} className="area-fact-source">
+                    Source: {f.source.label}
+                  </a>
+                </div>
+              ))}
+            </div>
+            <p className="area-facts-note fade-in">
+              City pickups have limits on size, item count and timing. For more than they take, heavy items, or a same-week job, JB&apos;s{' '}
+              <Link href="/services/junk-hauling">junk removal crew</Link> loads and hauls everything, or rent the{' '}
+              <Link href="/services/trailer-rental">$550 dump trailer</Link> and load it yourself.
+            </p>
+          </div>
+        </section>
+      )}
+
       {/* Popular Services */}
-      <section className="section" style={{ background: 'var(--off-white)' }}>
+      <section className="section" style={{ background: 'var(--white)' }}>
         <div className="container">
           <div className="section-header center fade-in">
             <h2 className="section-title">Most Popular Services in {area.city}</h2>
@@ -68,11 +110,19 @@ export default function AreaPageClient({ area }: { area: AreaData }) {
               </Link>
             ))}
           </div>
+          <div className="fade-in" style={{ marginTop: 32, textAlign: 'center' }}>
+            <p style={{ fontSize: '0.95rem', color: 'var(--gray-mid)', marginBottom: 14 }}>Every JB service is available in {area.city}:</p>
+            <div className="area-service-pills">
+              {Object.values(SERVICES_DATA).map((s) => (
+                <Link key={s.slug} href={`/services/${s.slug}`} className="area-pill area-pill-link">{s.title}</Link>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
       {/* Neighborhoods */}
-      <section className="section" style={{ background: 'var(--white)' }}>
+      <section className="section" style={{ background: 'var(--off-white)' }}>
         <div className="container">
           <div className="section-header center fade-in">
             <h2 className="section-title">{area.city} Neighborhoods We Serve</h2>
@@ -80,7 +130,7 @@ export default function AreaPageClient({ area }: { area: AreaData }) {
           <div className="fade-in" style={{ display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap', maxWidth: 700, margin: '0 auto' }}>
             {area.neighborhoods.map((n) => (
               <span key={n} style={{
-                padding: '10px 20px', background: 'var(--off-white)', border: '1px solid var(--gray-light)',
+                padding: '10px 20px', background: 'var(--white)', border: '1px solid var(--gray-light)',
                 borderRadius: 8, fontSize: '0.92rem', fontWeight: 600, color: 'var(--gray-dark)',
               }}>{n}</span>
             ))}
@@ -89,20 +139,27 @@ export default function AreaPageClient({ area }: { area: AreaData }) {
       </section>
 
       {/* Testimonial */}
-      {area.testimonial && (
-        <section className="section" style={{ background: 'var(--green-darkest)', color: 'var(--white)' }}>
-          <div className="container">
-            <div className="fade-in" style={{ maxWidth: 640, margin: '0 auto', textAlign: 'center' }}>
-              <div style={{ color: 'var(--yellow)', fontSize: '1.5rem', letterSpacing: 4, marginBottom: 20 }}>★★★★★</div>
-              <blockquote style={{ fontSize: '1.15rem', lineHeight: 1.7, fontStyle: 'italic', color: 'rgba(255,255,255,0.85)', marginBottom: 20 }}>
-                &ldquo;{area.testimonial.text}&rdquo;
-              </blockquote>
-              <div style={{ fontWeight: 700 }}>{area.testimonial.name}</div>
-              <div style={{ fontSize: '0.85rem', color: 'rgba(255,255,255,0.5)' }}>{area.testimonial.location}</div>
+      {/* Real Thumbtack review (no city is claimed for the reviewer) */}
+      {(() => {
+        const r = reviewFor(area.slug)
+        return (
+          <section className="section" style={{ background: 'var(--green-darkest)', color: 'var(--white)' }}>
+            <div className="container">
+              <div className="fade-in" style={{ maxWidth: 640, margin: '0 auto', textAlign: 'center' }}>
+                <div style={{ color: 'var(--yellow)', fontSize: '1.5rem', letterSpacing: 4, marginBottom: 20 }}>★★★★★</div>
+                <blockquote style={{ fontSize: '1.15rem', lineHeight: 1.7, fontStyle: 'italic', color: 'rgba(255,255,255,0.85)', marginBottom: 20 }}>
+                  &ldquo;{r.text}&rdquo;
+                </blockquote>
+                <div style={{ fontWeight: 700 }}>{r.name}</div>
+                <div style={{ fontSize: '0.85rem', color: 'rgba(255,255,255,0.5)' }}>Hired on Thumbtack · {r.service} · {r.date}</div>
+                <a href={THUMBTACK_URL} target="_blank" rel="noopener noreferrer" style={{ display: 'inline-block', marginTop: 18, color: 'var(--yellow)', fontWeight: 700, fontSize: '0.9rem' }}>
+                  Rated {PROFILE.rating} from {PROFILE.reviewCount} reviews on Thumbtack
+                </a>
+              </div>
             </div>
-          </div>
-        </section>
-      )}
+          </section>
+        )
+      })()}
 
       {/* FAQ */}
       <section className="section" style={{ background: 'var(--off-white)' }}>
@@ -141,7 +198,7 @@ export default function AreaPageClient({ area }: { area: AreaData }) {
       <section className="section" style={{ background: 'var(--white)', paddingTop: 60, paddingBottom: 60 }}>
         <div className="container">
           <div className="fade-in" style={{ textAlign: 'center' }}>
-            <p style={{ fontSize: '0.95rem', color: 'var(--gray-mid)', marginBottom: 16 }}>We also serve these Bay Area cities:</p>
+            <p style={{ fontSize: '0.95rem', color: 'var(--gray-mid)', marginBottom: 16 }}>We also serve these Bay Area cities (<Link href="/areas" style={{ color: 'var(--green-mid)', fontWeight: 700 }}>see all service areas</Link>):</p>
             <div style={{ display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap' }}>
               {otherAreas.map((a) => (
                 <Link key={a.slug} href={`/areas/${a.slug}`} className="area-tag" style={{ padding: '10px 18px' }}>

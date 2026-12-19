@@ -1,5 +1,6 @@
 import { getAllPosts, CATEGORY_LABELS } from '../../lib/blog'
 import HomeClient, { type HomeBlogPost } from './HomeClient'
+import { businessSchema } from '../../lib/business-schema'
 
 // Rebuild hourly so the blog section picks up new posts
 export const revalidate = 3600
@@ -13,5 +14,12 @@ export default async function HomePage() {
     title: post.title,
     excerpt: post.excerpt,
   }))
-  return <HomeClient blogPosts={blogPosts} />
+  // The business entity, with every city JB serves, lives on the homepage
+  const schema = { '@context': 'https://schema.org', ...businessSchema() }
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      <HomeClient blogPosts={blogPosts} />
+    </>
+  )
 }

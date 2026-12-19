@@ -44,7 +44,7 @@ export default function GalleryClient() {
           <div className="service-hero-inner fade-in">
             <div className="section-label">Our Work</div>
             <h1 className="service-hero-h1">Before &amp; After Gallery</h1>
-            <p className="service-hero-sub">Real results from real jobs across the Bay Area. Every project shown here was completed by our crew.</p>
+            <p className="service-hero-sub">Real results from real jobs across the East Bay. Every project shown here was completed by our crew.</p>
           </div>
         </div>
       </section>

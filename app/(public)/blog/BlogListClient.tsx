@@ -18,7 +18,7 @@ export default function BlogListClient({ posts }: { posts: BlogPost[] }) {
           <div className="service-hero-inner">
             <div className="section-label">Blog</div>
             <h1 className="service-hero-h1">Lawn Care Tips &amp; Hauling Guides</h1>
-            <p className="service-hero-sub">Practical advice from our crew to help Bay Area homeowners maintain their properties and make smarter decisions about outdoor services.</p>
+            <p className="service-hero-sub">Practical advice from our crew to help East Bay homeowners maintain their properties and make smarter decisions about outdoor services.</p>
           </div>
         </div>
       </section>

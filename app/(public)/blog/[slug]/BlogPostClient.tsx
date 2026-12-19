@@ -52,7 +52,7 @@ export default function BlogPostClient({ post }: { post: BlogPost }) {
       {/* CTA */}
       <section className="cta-banner">
         <h2>Need Help With Your Property?</h2>
-        <p>JB Lawn Care &amp; Hauling provides lawn mowing, junk removal, landscaping, and yard cleanup across the Bay Area.</p>
+        <p>JB Lawn Care &amp; Hauling provides lawn mowing, junk removal, landscaping, and yard cleanup across the East Bay.</p>
         <button className="btn-white" onClick={openBooking}>
           Get a Free Estimate
         </button>

@@ -3,7 +3,7 @@ import GalleryClient from './GalleryClient'
 
 export const metadata: Metadata = {
   title: 'Our Work | Before & After Gallery | JB Lawn Care & Hauling',
-  description: 'See real before and after transformations from JB Lawn Care & Hauling jobs across the Bay Area. Junk removal, lawn care, landscaping, and yard cleanup results.',
+  description: 'See real before and after transformations from JB Lawn Care & Hauling jobs across the East Bay. Junk removal, lawn care, landscaping, and yard cleanup results.',
 }
 
 export default function GalleryPage() {

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { REVIEWS, PROFILE, THUMBTACK_URL } from '../../lib/reviews'
+import { gutterSeason } from '../../lib/season'
 import Link from 'next/link'
 import { useBooking } from '../../components/BookingContext'
 import { db } from '../../lib/admin-db'
@@ -21,6 +22,12 @@ const SERVICES = [
     href: '/services/lawn-mowing',
     description: 'Professional lawn mowing for residential and commercial properties. Weekly, bi-weekly, or one-time cuts including edging, trimming, and blowing. Serving Oakland, Berkeley, Hayward, and surrounding cities.',
     icon: <svg width="28" height="28" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="12" width="9" height="5" rx="1"/><circle cx="4.5" cy="19" r="1.5"/><circle cx="8.5" cy="19" r="1.5"/><path d="M11 12l4-6 6 2"/><path d="M15 6l-2-1"/><path d="M3 12V9h4v3"/></svg>,
+  },
+  {
+    title: 'Gutter Cleaning',
+    href: '/services/gutter-cleaning',
+    description: "Clogged gutters spill rain onto your foundation and siding. We clear every run by hand, check the downspouts drain, and haul all the debris away.",
+    icon: <svg width="28" height="28" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round"><path d="M3 10l9-6 9 6"/><path d="M2 11h20"/><path d="M4 11v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2"/><path d="M18 14v5"/><path d="M16 21h4"/><path d="M7 17c0 1 .7 2 1.5 2S10 18 10 17s-1.5-3-1.5-3S7 16 7 17z"/></svg>,
   },
   {
     title: 'Landscaping & Sod Installation',
@@ -63,12 +70,6 @@ const SERVICES = [
     href: '/services/power-washing',
     description: "Driveways, siding, decks, patios, fences, and roofs, cleaned right. High-pressure washing for hard surfaces and gentle soft washing for delicate ones. Residential and commercial across the East Bay.",
     icon: <svg width="28" height="28" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round"><path d="M3 20v-3h4v-2h4l1-4"/><path d="M12 11l1-4h3l-1 4z"/><path d="M13 7l-3-1"/><path d="M18 8l3-1M18 11l3 0M18 14l3 1"/></svg>,
-  },
-  {
-    title: 'Gutter Cleaning',
-    href: '/services/gutter-cleaning',
-    description: "Clogged gutters spill rain onto your foundation and siding. We clear every run by hand, check the downspouts drain, and haul all the debris away.",
-    icon: <svg width="28" height="28" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round"><path d="M3 10l9-6 9 6"/><path d="M2 11h20"/><path d="M4 11v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2"/><path d="M18 14v5"/><path d="M16 21h4"/><path d="M7 17c0 1 .7 2 1.5 2S10 18 10 17s-1.5-3-1.5-3S7 16 7 17z"/></svg>,
   },
 ]
 
@@ -118,6 +119,7 @@ const PIN_ICON = (
 export default function HomeClient({ blogPosts }: { blogPosts: HomeBlogPost[] }) {
   const { openBooking } = useBooking()
   const [reviews, setReviews] = useState<Review[]>([])
+  const season = gutterSeason(new Date().getMonth())
 
   useEffect(() => {
     // Fetch published reviews from Supabase
@@ -224,6 +226,37 @@ export default function HomeClient({ blogPosts }: { blogPosts: HomeBlogPost[] })
           </div>
         </div>
       </div>
+
+      {/* Seasonal: gutter cleaning */}
+      <section className="section season-feature" id="gutter-cleaning">
+        <div className="container">
+          <div className="season-grid fade-in">
+            <div className="season-media">
+              <img src="/images/gutters/gutter-clogged-leaves.jpg" alt="A gutter packed with dry leaves and needles under a tree" />
+              <span className="season-media-badge">A clogged gutter (stock photo)</span>
+            </div>
+            <div>
+              <div className="section-label" suppressHydrationWarning>{season.eyebrow}</div>
+              <h2 className="section-title season-title" suppressHydrationWarning>{season.title}</h2>
+              <p className="section-subtitle" style={{ maxWidth: 560 }}>
+                When leaves pack a gutter, rain spills over the edge and lands along your foundation instead of going down the downspout. JB clears every gutter by hand, checks each downspout drains, and hauls the debris away.
+              </p>
+              <div className="season-facts">
+                <a className="season-fact season-fact-blue" href="/services/gutter-cleaning#why">About 620 gallons per inch of rain off a 1,000 sq ft roof</a>
+                <a className="season-fact season-fact-green" href="/services/gutter-cleaning#why">Alameda County says clean gutters twice a year</a>
+                <a className="season-fact season-fact-amber" href="/services/gutter-cleaning#why">Clogged gutters hold water mosquitoes breed in</a>
+              </div>
+              <div className="season-actions">
+                <button className="btn-primary" onClick={() => openBooking('Gutter Cleaning')}>Book Gutter Cleaning</button>
+                <Link href="/services/gutter-cleaning" className="btn-secondary season-secondary">How We Clean Gutters</Link>
+              </div>
+              <p className="season-sources">
+                Sources: <a href="https://agrilifetoday.tamu.edu/?p=313689" target="_blank" rel="noopener noreferrer">Texas A&amp;M AgriLife</a>, <a href="https://www.acpwa.org/acpwa-assets/docs/prepare-for-winter-storms/How_to_Be_Winter_Storm_Ready_SIjs.pdf" target="_blank" rel="noopener noreferrer">Alameda County Public Works</a>, <a href="https://mosquitoes.specialdistrict.org/acmad-encourages-alameda-county-residents-to-avoid-invasive-aedes-aegypti-mosquitoes-by-preventing-them-at-home" target="_blank" rel="noopener noreferrer">Alameda County Mosquito Abatement District</a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* Why Choose Us */}
       <section className="section why-us">

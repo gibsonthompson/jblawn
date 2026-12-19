@@ -1735,3 +1735,125 @@ body {
   font-style: italic;
   color: var(--gray-mid);
 }
+
+/* ── Service area pages ─────────────────────────────── */
+.area-breadcrumb {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+  font-size: 0.85rem; color: rgba(255,255,255,0.6); margin-bottom: 16px;
+}
+.area-breadcrumb a { color: rgba(255,255,255,0.85); text-decoration: none; }
+.area-breadcrumb a:hover { color: var(--yellow); }
+.area-glance { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 28px; }
+.area-pill {
+  display: inline-block; padding: 8px 16px; border-radius: 999px;
+  font-size: 0.86rem; font-weight: 700; line-height: 1.4; text-decoration: none;
+}
+.area-pill-green { background: #E3F5E1; color: var(--green-dark); }
+.area-pill-blue { background: #E1EEFB; color: #1F4F86; }
+.area-pill-yellow { background: var(--yellow-soft); color: #6B5600; }
+.area-pill-link { background: var(--white); color: var(--gray-dark); border: 1px solid var(--gray-light); transition: all 0.2s ease; }
+.area-pill-link:hover { background: var(--green-bright); border-color: var(--green-bright); color: var(--white); }
+.area-service-pills { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; max-width: 900px; margin: 0 auto; }
+.area-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; max-width: 980px; margin: 0 auto; }
+/* An odd last card spans the row instead of sitting alone */
+.area-facts .area-fact:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.area-fact {
+  background: var(--white); border: 1px solid var(--gray-light); border-left: 4px solid var(--green-bright);
+  border-radius: var(--radius-md); padding: 24px 26px;
+}
+.area-fact h3 { font-size: 1.05rem; line-height: 1.35; margin-bottom: 10px; color: var(--black); text-wrap: balance; }
+.area-fact p { font-size: 0.95rem; line-height: 1.7; color: var(--gray-dark); margin-bottom: 12px; }
+.area-fact-source { font-size: 0.8rem; font-weight: 700; color: var(--green-mid); text-decoration: none; }
+.area-fact-source:hover { text-decoration: underline; }
+.area-facts-note { max-width: 760px; margin: 28px auto 0; text-align: center; font-size: 0.95rem; line-height: 1.7; color: var(--gray-mid); text-wrap: pretty; }
+.area-facts-note a { color: var(--green-mid); font-weight: 700; }
+@media (max-width: 760px) {
+  .area-facts { grid-template-columns: 1fr; }
+}
+
+/* ── Service area hub (/areas) ─────────────────────── */
+.areas-hub-county { max-width: 980px; margin: 0 auto 36px; }
+.areas-hub-county h2 {
+  display: flex; align-items: center; gap: 12px; font-size: 1.15rem; margin-bottom: 16px; color: var(--black);
+}
+.areas-hub-county h2 span { font-size: 0.8rem; font-weight: 700; color: var(--green-mid); background: #E3F5E1; padding: 4px 10px; border-radius: 999px; }
+.areas-hub-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.areas-hub-grid .areas-hub-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.areas-hub-card {
+  display: block; background: var(--white); border: 1px solid var(--gray-light); border-radius: var(--radius-md);
+  padding: 18px 20px; text-decoration: none; color: inherit; transition: all 0.2s ease;
+}
+.areas-hub-card:hover { border-color: var(--green-bright); box-shadow: var(--shadow-sm); transform: translateY(-2px); }
+.areas-hub-card strong { display: block; font-size: 1.02rem; color: var(--black); margin-bottom: 4px; }
+.areas-hub-card span { font-size: 0.88rem; line-height: 1.55; color: var(--gray-mid); }
+@media (max-width: 760px) {
+  .areas-hub-grid { grid-template-columns: 1fr; }
+}
+
+/* ── Service explainer sections (gutter cleaning etc.) ─────────── */
+.dd-diagram { margin: 0; }
+.dd-diagram figcaption { font-size: 0.85rem; line-height: 1.5; color: var(--gray-mid); padding: 10px 4px 0; text-wrap: pretty; }
+.dd-why-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; max-width: 1040px; margin: 0 auto; }
+.dd-why-card { background: var(--white); border-radius: var(--radius-md); padding: 26px 28px; border-top: 4px solid var(--green-bright); box-shadow: var(--shadow-sm); }
+.dd-why-card h3 { font-size: 1.1rem; line-height: 1.35; margin-bottom: 10px; text-wrap: balance; }
+.dd-why-card p { font-size: 0.95rem; line-height: 1.7; color: var(--gray-dark); margin-bottom: 14px; text-wrap: pretty; }
+.dd-tone-0 { border-top-color: #2F7CC4; }
+.dd-tone-1 { border-top-color: var(--green-bright); }
+.dd-tone-2 { border-top-color: #C9A227; }
+.dd-tone-3 { border-top-color: #D0612E; }
+.dd-sources { display: flex; flex-wrap: wrap; gap: 8px; }
+.dd-sources a { font-size: 0.78rem; font-weight: 700; text-decoration: none; color: var(--green-dark); background: #E3F5E1; padding: 5px 11px; border-radius: 999px; }
+.dd-sources a:hover { background: var(--green-bright); color: var(--white); }
+.dd-photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; max-width: 1040px; margin: 36px auto 0; }
+.dd-photo { margin: 0; background: var(--white); border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-sm); }
+.dd-photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+.dd-photo figcaption { font-size: 0.86rem; line-height: 1.5; color: var(--gray-dark); padding: 12px 14px 14px; text-wrap: pretty; }
+.dd-photo-note { text-align: center; font-size: 0.75rem; color: var(--gray-mid); margin-top: 12px; }
+.dd-process { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; max-width: 1040px; margin: 0 auto; }
+.dd-process-step { display: flex; gap: 14px; align-items: flex-start; background: var(--off-white); border-radius: var(--radius-md); padding: 22px; }
+.dd-process-step .service-step-num { flex-shrink: 0; margin: 0; }
+.dd-process-step h3 { font-size: 1rem; margin-bottom: 6px; text-wrap: balance; }
+.dd-process-step p { font-size: 0.9rem; line-height: 1.6; color: var(--gray-dark); }
+.dd-timing { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; max-width: 1040px; margin: 0 auto; }
+.dd-timing-card { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: var(--radius-md); padding: 22px; }
+.dd-timing-card p { font-size: 0.93rem; line-height: 1.65; color: rgba(255,255,255,0.8); margin-top: 12px; text-wrap: pretty; }
+.dd-timing-pill { display: inline-block; font-size: 0.82rem; font-weight: 800; padding: 6px 13px; border-radius: 999px; }
+.dd-pill-0 { background: #F4B860; color: #4A2A00; }
+.dd-pill-1 { background: #8CC3EF; color: #0E3557; }
+.dd-pill-2 { background: var(--yellow); color: #4A3D00; }
+@media (max-width: 900px) {
+  .dd-process, .dd-timing { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dd-process .dd-process-step:last-child:nth-child(odd),
+  .dd-timing .dd-timing-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+  .dd-why-grid, .dd-photos, .dd-process, .dd-timing { grid-template-columns: 1fr; }
+}
+
+/* ── Homepage seasonal gutter feature ─────────────────────────── */
+.season-feature { background: linear-gradient(180deg, #EAF3FB 0%, var(--white) 100%); }
+.season-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 48px; align-items: center; max-width: 1120px; margin: 0 auto; }
+.season-media { position: relative; border-radius: var(--radius-xl); overflow: hidden; box-shadow: var(--shadow-md); }
+.season-media img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+.season-media-badge { position: absolute; top: 14px; left: 14px; background: rgba(14,53,87,0.88); color: var(--white); font-size: 0.75rem; font-weight: 700; padding: 6px 12px; border-radius: 999px; }
+.season-facts { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 26px; }
+.season-fact { display: inline-flex; align-items: center; gap: 8px; font-size: 0.88rem; font-weight: 700; padding: 9px 14px; border-radius: 12px; text-decoration: none; line-height: 1.35; }
+.season-fact-blue { background: #E1EEFB; color: #1F4F86; }
+.season-fact-green { background: #E3F5E1; color: var(--green-dark); }
+.season-fact-amber { background: #FCEBD2; color: #7A4A08; }
+.season-fact:hover { filter: brightness(0.96); }
+.season-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.season-sources { font-size: 0.75rem; color: var(--gray-mid); margin-top: 16px; }
+.season-sources a { color: var(--gray-mid); }
+@media (max-width: 900px) {
+  .season-grid { grid-template-columns: 1fr; gap: 28px; }
+}
+.service-ba-img.dd-diagram { aspect-ratio: auto; overflow: visible; }
+.service-ba-img.dd-diagram img { aspect-ratio: 1 / 1; height: auto; border-radius: var(--radius-md); display: block; }
+.service-ba-pair.dd-pair { gap: 14px; overflow: visible; box-shadow: none; border-radius: 0; }
+.service-ba-pair.dd-pair img { box-shadow: var(--shadow-md); }
+.season-title { text-wrap: balance; }
+.btn-secondary.season-secondary { color: var(--green-dark); border-color: var(--green-bright); }
+.btn-secondary.season-secondary:hover { background: var(--green-bright); color: var(--white); }
+.announcement-bar .announcement-text { color: var(--white); font-weight: 600; text-decoration: none; }
+.announcement-bar .announcement-text:hover { text-decoration: underline; }

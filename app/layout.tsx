@@ -17,8 +17,8 @@ const archivo = Archivo_Black({
 })
 
 export const metadata: Metadata = {
-  title: 'JB Lawn Care & Hauling | Junk Removal, Lawn Mowing & Yard Cleanup in the Bay Area',
-  description: 'JB Lawn Care & Hauling provides affordable junk removal, lawn mowing, landscaping, yard cleanup, gutter cleaning, and dump trailer rental across Oakland, Hayward, Fremont, and the greater Bay Area. Same-day estimates. Call 341-260-0331.',
+  title: 'JB Lawn Care & Hauling | Junk Removal, Lawn Mowing & Yard Cleanup in the East Bay',
+  description: 'JB Lawn Care & Hauling provides affordable junk removal, lawn mowing, landscaping, yard cleanup, gutter cleaning, and dump trailer rental. Based in Alameda, serving Oakland, Hayward, Fremont, and the rest of the East Bay. Same-day estimates. Call 341-260-0331.',
   icons: {
     icon: '/favicon.png',
     apple: '/apple-icon.png',

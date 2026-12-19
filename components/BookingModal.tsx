@@ -124,7 +124,7 @@ function ServiceSelect({ value, onChange }: { value: string; onChange: (v: strin
   )
 }
 
-export default function BookingModal({ open, onClose }: { open: boolean; onClose: () => void }) {
+export default function BookingModal({ open, onClose, presetService = '' }: { open: boolean; onClose: () => void; presetService?: string }) {
   const now = new Date()
   const [calMonth, setCalMonth] = useState(now.getMonth())
   const [calYear, setCalYear] = useState(now.getFullYear())
@@ -143,6 +143,11 @@ export default function BookingModal({ open, onClose }: { open: boolean; onClose
   const [details, setDetails] = useState('')
 
   const isOther = service === 'Other / Multiple Services'
+
+  // Opened from a specific service's button: start with that service picked
+  useEffect(() => {
+    if (open && presetService && SERVICE_OPTIONS.includes(presetService)) setService(presetService)
+  }, [open, presetService])
   const effectiveService = isOther ? (customService || 'Other / Multiple Services') : service
 
   const canGoPrev = (() => {
