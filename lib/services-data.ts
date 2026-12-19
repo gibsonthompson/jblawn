@@ -328,7 +328,7 @@ export const SERVICES_DATA: Record<string, ServiceData> = {
       },
       photos: [
         { src: '/images/gutters/gutter-clogged-leaves.jpg', alt: 'A gutter packed with dry leaves and needles under a tree', caption: 'Leaves packed into a gutter. Rain sits on top instead of reaching the downspout.' },
-        { src: '/images/gutters/gutter-overflowing-rain.jpg', alt: 'Rainwater spilling over the edge of a clogged gutter', caption: 'What happens in a storm: water spills over the front edge of the gutter.' },
+        { src: '/images/gutters/gutter-dripping-rain.jpg', alt: 'A white gutter dripping water out of its open end', caption: 'When debris backs a gutter up, water leaks out the ends and seams instead of draining.' },
         { src: '/images/gutters/gutter-clear-downspout.jpg', alt: 'A clean gutter and white downspout on a house', caption: 'A clear gutter and downspout carry water down and away from the house.' },
       ],
       diagram: {

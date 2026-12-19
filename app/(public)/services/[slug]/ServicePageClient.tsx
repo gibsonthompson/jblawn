@@ -139,7 +139,6 @@ export default function ServicePageClient({
                   </figure>
                 ))}
               </div>
-              <p className="dd-photo-note">Stock photos, shown to explain the problem.</p>
             </div>
           </section>
 

@@ -233,7 +233,6 @@ export default function HomeClient({ blogPosts }: { blogPosts: HomeBlogPost[] })
           <div className="season-grid fade-in">
             <div className="season-media">
               <img src="/images/gutters/gutter-clogged-leaves.jpg" alt="A gutter packed with dry leaves and needles under a tree" />
-              <span className="season-media-badge">A clogged gutter (stock photo)</span>
             </div>
             <div>
               <div className="section-label" suppressHydrationWarning>{season.eyebrow}</div>
