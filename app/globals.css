@@ -590,6 +590,11 @@ body {
     flex-basis: calc((100% - 24px) / 2);
     max-width: calc((100% - 24px) / 2);
   }
+  /* Two columns: an odd last card spans the row instead of sitting alone */
+  .services-grid .service-card:last-child:nth-child(odd) {
+    flex-basis: 100%;
+    max-width: 100%;
+  }
 }
 @media (max-width: 900px) {
   .services-grid .service-card {

@@ -13,6 +13,8 @@ const SERVICE_OPTIONS = [
   'Bush & Hedge Trimming',
   'Mulching & Bed Care',
   'Dump Trailer Rental',
+  'Power Washing',
+  'Gutter Cleaning',
   'Other / Multiple Services',
 ]
 

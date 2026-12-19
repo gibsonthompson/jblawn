@@ -187,7 +187,7 @@ const SEED_POSTS: BlogPost[] = [
 <p>For one-time cleanouts, moves, estate clearing, and most residential projects? A junk removal crew is faster, often cheaper, and dramatically less work on your end.</p>
 
 <h2>A Third Option: Dump Trailer Rental</h2>
-<p>JB Lawn Care also offers a 10-yard dump trailer rental at <strong>$150/day for DIY</strong> or <strong>$500 for full-service</strong> (drop-off, pickup, and up to 1 ton of disposal included). It's a middle ground between doing everything yourself and hiring a full crew. <a href="/services/trailer-rental">Learn more about our trailer rental options</a>.</p>
+<p>JB Lawn Care also offers a 10-yard dump trailer rental for a flat <strong>$550</strong> (drop-off, pickup, and 1 ton of disposal included). It's a middle ground between doing everything yourself and hiring a full crew. <a href="/services/trailer-rental">Learn more about our trailer rental options</a>.</p>
 
 <p>Need junk removed? <a href="tel:3412600331">Call 341-260-0331</a> for a free estimate or <a href="/services/junk-hauling">learn more about our junk removal service</a>.</p>`,
   },
